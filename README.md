@@ -10,13 +10,13 @@ A fast, simple editor for map data. Read more on [Mapbox](https://www.mapbox.com
 
 **Tools**
 
-- [Using geojson.io with GitHub is better with the Chrome Extension](https://chrome.google.com/webstore/detail/geojsonio/oibjgofbhldcajfamjganpeacipebckp)
-- [geojsonio-cli](https://github.com/mapbox/geojsonio-cli) lets you shoot geojson from your terminal to geojson.io! (with nodejs)
-- [geojsonio.py](https://github.com/jwass/geojsonio.py) lets you shoot geojson from your terminal to geojson.io! (with python)
+- [Using geojson.dthub.cloud with GitHub is better with the Chrome Extension](https://chrome.google.com/webstore/detail/geojsonio/oibjgofbhldcajfamjganpeacipebckp)
+- [geojsonio-cli](https://github.com/mapbox/geojsonio-cli) lets you shoot geojson from your terminal to geojson.dthub.cloud! (with nodejs)
+- [geojsonio.py](https://github.com/jwass/geojsonio.py) lets you shoot geojson from your terminal to geojson.dthub.cloud! (with python)
 
 ## API
 
-You can interact with geojson.io programmatically via URL parameters. Here is an example of geojson encoded into the URL:
+You can interact with geojson.dthub.cloud programmatically via URL parameters. Here is an example of geojson encoded into the URL:
 
 https://geojson.dthub.cloud/#data=data:application/json,%7B%22type%22%3A%22LineString%22%2C%22coordinates%22%3A%5B%5B0%2C0%5D%2C%5B10%2C10%5D%5D%7D
 
