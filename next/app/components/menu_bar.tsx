@@ -4,7 +4,7 @@ export const MenuBar = memo(function MenuBar() {
   return (
     <div className="text-white bg-mb-gray-dark font-sans px-3 flex">
       <div className="font-extrabold flex items-center tracking-wide text-base">
-        DTHUB GEOJSON
+        DTHUB MAPS
       </div>
       <div className="flex-grow flex justify-end">
         <div className="h-[42px]"></div>

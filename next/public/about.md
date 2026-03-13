@@ -1,4 +1,4 @@
-**DTHUB GEOJSON** là công cụ hữu ích để tạo và chỉnh sửa dữ liệu không gian. Với DTHUB GEOJSON, bạn có thể nhanh chóng tạo tập dữ liệu mới, chỉnh sửa dữ liệu hiện có và xuất công việc để sử dụng trong các ứng dụng khác.
+**DTHUB MAPS** là công cụ hữu ích để tạo và chỉnh sửa dữ liệu không gian. Với DTHUB MAPS, bạn có thể nhanh chóng tạo tập dữ liệu mới, chỉnh sửa dữ liệu hiện có và xuất công việc để sử dụng trong các ứng dụng khác.
 
 Hỗ trợ định dạng [GeoJSON](https://geojson.org/) cung cấp cách đơn giản, được sử dụng rộng rãi để biểu diễn các đối tượng địa lý và thuộc tính của chúng bằng JSON.
 
@@ -51,7 +51,7 @@ Dùng **nút xuất** để lưu dữ liệu, hoặc sao chép GeoJSON từ **b�
 
 Ngoài xuất GeoJSON, bạn có thể chọn các định dạng tệp khác như KML, CSV hoặc Shapefile.
 
-Khi xuất GeoJSON, DTHUB GEOJSON luôn xuất FeatureCollection.
+Khi xuất GeoJSON, DTHUB MAPS luôn xuất FeatureCollection.
 
 ## Phím tắt
 
@@ -92,7 +92,7 @@ Khi xuất GeoJSON, DTHUB GEOJSON luôn xuất FeatureCollection.
 
 ## Tham số URL
 
-Bạn có thể tải dữ liệu vào DTHUB GEOJSON bằng tham số URL.
+Bạn có thể tải dữ liệu vào DTHUB MAPS bằng tham số URL.
 
 | Tham số | Ví dụ |
 | ------- | ------ |
@@ -101,7 +101,7 @@ Bạn có thể tải dữ liệu vào DTHUB GEOJSON bằng tham số URL.
 
 ## SimpleStyle
 
-**DTHUB GEOJSON** hỗ trợ [simplestyle spec](https://github.com/mapbox/simplestyle-spec) cho linestring và polygon, cho phép bạn tạo kiểu hình học hiển thị trên bản đồ bằng cách thêm thuộc tính cụ thể (ví dụ `fill` hoặc `stroke` để đặt màu tô và viền) vào đối tượng GeoJSON.
+**DTHUB MAPS** hỗ trợ [simplestyle spec](https://github.com/mapbox/simplestyle-spec) cho linestring và polygon, cho phép bạn tạo kiểu hình học hiển thị trên bản đồ bằng cách thêm thuộc tính cụ thể (ví dụ `fill` hoặc `stroke` để đặt màu tô và viền) vào đối tượng GeoJSON.
 
 ## Thông tin thêm
 

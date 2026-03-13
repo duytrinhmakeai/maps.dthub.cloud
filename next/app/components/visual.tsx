@@ -70,7 +70,7 @@ export const Visual = memo(function Visual() {
             </E.Button>
           </T.Trigger>
           <E.TContent side="bottom">
-            <span className="whitespace-nowrap">Giới thiệu DTHUB GEOJSON</span>
+            <span className="whitespace-nowrap">Giới thiệu DTHUB MAPS</span>
           </E.TContent>
         </div>
       </T.Root>

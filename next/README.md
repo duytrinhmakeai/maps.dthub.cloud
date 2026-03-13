@@ -1,6 +1,6 @@
-# DTHUB GEOJSON
+# DTHUB MAPS
 
-Công cụ chỉnh sửa dữ liệu không gian nhanh, đơn giản trên trình duyệt. DTHUB GEOJSON cho phép tạo và chỉnh sửa dữ liệu không gian (hình học và thuộc tính) trực tiếp trong trình duyệt.
+Công cụ chỉnh sửa dữ liệu không gian nhanh, đơn giản trên trình duyệt. DTHUB MAPS cho phép tạo và chỉnh sửa dữ liệu không gian (hình học và thuộc tính) trực tiếp trong trình duyệt.
 
 ## Tính năng
 

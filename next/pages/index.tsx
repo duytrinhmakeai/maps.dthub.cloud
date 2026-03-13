@@ -35,7 +35,7 @@ function App() {
                     <PersistenceContext.Provider
                       value={new MemPersistence(idMap.current, store)}
                     >
-                      <title>DTHUB GEOJSON | Hỗ trợ bởi Mapbox</title>
+                      <title>DTHUB MAPS | Hỗ trợ bởi Mapbox</title>
                       <GeojsonIO />
                     </PersistenceContext.Provider>
                   </Provider>

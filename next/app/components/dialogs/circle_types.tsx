@@ -8,7 +8,7 @@ export function CircleTypesDialog() {
       <DialogHeader title="Loại hình tròn" titleIcon={CircleIcon} />
       <div>
         <p>
-          DTHUB GEOJSON hỗ trợ ba loại hình tròn: Mercator, Trắc địa và Độ. Các
+          DTHUB MAPS hỗ trợ ba loại hình tròn: Mercator, Trắc địa và Độ. Các
           loại này khác nhau như thế nào và khi nào nên dùng từng loại?
         </p>
         <div className="font-bold pb-1 pt-4">Hình tròn Mercator</div>

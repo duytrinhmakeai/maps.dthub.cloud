@@ -104,7 +104,7 @@ export default function AboutModal({ open }: { open: boolean }) {
   return (
     <div className="w-full h-full flex flex-col">
       {/* Header */}
-      <DialogHeader title="Giới thiệu DTHUB GEOJSON" titleIcon={InfoCircledIcon} />
+      <DialogHeader title="Giới thiệu DTHUB MAPS" titleIcon={InfoCircledIcon} />
       {/* Content Area */}
       <div className="flex gap-6 flex-1 min-h-0">
         {/* Sidebar Navigation */}
