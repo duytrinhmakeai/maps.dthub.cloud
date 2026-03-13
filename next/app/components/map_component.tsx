@@ -394,7 +394,7 @@ export const MapComponent = memo(function MapComponent({
           <div
             className={clsx(
             'absolute inset-0 mapboxgl-map',
-            cesiumVisible && '!hidden',
+            cesiumVisible && 'cesium-controls-overlay',
             cursor === 'move'
               ? 'cursor-move'
               : {

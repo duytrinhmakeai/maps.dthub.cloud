@@ -39,6 +39,19 @@ details summary::-webkit-details-marker {
   outline: none !important;
 }
 
+/* Khi Cesium 3D bật: ẩn canvas Mapbox nhưng giữ controls (zoom, la bàn, định vị) hiển thị */
+.cesium-controls-overlay .mapboxgl-canvas-container {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.cesium-controls-overlay {
+  z-index: 20;
+  pointer-events: none;
+}
+.cesium-controls-overlay .mapboxgl-control-container {
+  pointer-events: auto;
+}
+
 /* Ẩn logo Mapbox ở góc bản đồ */
 .mapboxgl-ctrl-logo,
 a.mapboxgl-ctrl-logo {

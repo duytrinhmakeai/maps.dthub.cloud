@@ -123,6 +123,18 @@ export function CesiumMapComponent({
     return () => ro.disconnect();
   }, [visible]);
 
+  // Đồng bộ camera Cesium khi dùng Mapbox controls (zoom, la bàn) trong chế độ 3D
+  useEffect(() => {
+    if (!visible || !map?.map || !viewerRef.current) return;
+    const onMoveEnd = () => {
+      const center = map.map.getCenter();
+      const zoom = map.map.getZoom();
+      viewerRef.current?.syncFromMapbox([center.lng, center.lat], zoom);
+    };
+    map.map.on('moveend', onMoveEnd);
+    return () => map.map.off('moveend', onMoveEnd);
+  }, [visible, map?.map]);
+
   return (
     <div
       id={CESIUM_CONTAINER_ID}
