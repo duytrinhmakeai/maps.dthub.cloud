@@ -1,6 +1,5 @@
-[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bhttps%3A%2F%2Fgithub.com%2Fmapbox%2Fgeojson.io.svg?type=shield)](https://app.fossa.io/projects/git%2Bhttps%3A%2F%2Fgithub.com%2Fmapbox%2Fgeojson.io?ref=badge_shield)
 
-# geojson.io
+# geojson.dthub.cloud
 
 ![](http://i.cloudup.com/kz3BAF7Hnx.png)
 
@@ -19,7 +18,7 @@ A fast, simple editor for map data. Read more on [Mapbox](https://www.mapbox.com
 
 You can interact with geojson.io programmatically via URL parameters. Here is an example of geojson encoded into the URL:
 
-https://geojson.io/#data=data:application/json,%7B%22type%22%3A%22LineString%22%2C%22coordinates%22%3A%5B%5B0%2C0%5D%2C%5B10%2C10%5D%5D%7D
+https://geojson.dthub.cloud/#data=data:application/json,%7B%22type%22%3A%22LineString%22%2C%22coordinates%22%3A%5B%5B0%2C0%5D%2C%5B10%2C10%5D%5D%7D
 
 Full API documentation can be found in [API.md](API.md).
 
@@ -41,4 +40,3 @@ Deployment to GitHub Pages works automatically by pushing to the main branch whi
 
 ## License
 
-[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bhttps%3A%2F%2Fgithub.com%2Fmapbox%2Fgeojson.io.svg?type=large)](https://app.fossa.io/projects/git%2Bhttps%3A%2F%2Fgithub.com%2Fmapbox%2Fgeojson.io?ref=badge_large)
