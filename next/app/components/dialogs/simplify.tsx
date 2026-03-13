@@ -1,4 +1,5 @@
 import { DialogHeader } from 'app/components/dialog';
+import { t } from 'app/lib/locale';
 import SimpleDialogActions from 'app/components/dialogs/simple_dialog_actions';
 import { FieldCheckbox, StyledLabelSpan } from 'app/components/elements';
 import Line from 'app/components/icons/line';
@@ -39,7 +40,7 @@ export default function SimplifyDialog({
 
   return (
     <>
-      <DialogHeader title="Simplify" titleIcon={Line} />
+      <DialogHeader title={t('Simplify')} titleIcon={Line} />
       <Formik
         initialValues={{
           tolerance: maxTolerance / 20,
@@ -76,12 +77,12 @@ export default function SimplifyDialog({
         <Form className="space-y-4">
           <label className="flex items-center gap-x-2">
             <FieldCheckbox name="highQuality" type="checkbox" />
-            <StyledLabelSpan>High quality</StyledLabelSpan>
+            <StyledLabelSpan>{t('High quality')}</StyledLabelSpan>
           </label>
           <label className="block">
             <div>
               <StyledLabelSpan>
-                Tolerance (degrees, higher values simplify more)
+                {t('Tolerance (degrees, higher values simplify more)')}
               </StyledLabelSpan>
             </div>
             <Field
@@ -96,7 +97,7 @@ export default function SimplifyDialog({
           <div className="flex flex-col sm:flex-row-reverse space-y-2 sm:space-y-0 sm:gap-x-3">
             <SimpleDialogActions
               variant="xs"
-              action="Simplify"
+              action={t('Simplify')}
               onClose={onClose}
             />
           </div>

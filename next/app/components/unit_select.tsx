@@ -1,4 +1,5 @@
 import type { Units } from '@turf/helpers';
+import { t } from 'app/lib/locale';
 import { GROUPED_UNIT_OPTIONS } from 'app/lib/constants';
 import { memo } from 'react';
 import { styledSelect } from './elements';
@@ -36,7 +37,7 @@ export const UnitSelect = memo(function UnitSelect({
     <select
       className={`${styledSelect({ size: 'sm' })} w-24`}
       value={value}
-      aria-label="Select units"
+      aria-label={t('Select units')}
       onChange={(e) => {
         onChange(e.target.value);
       }}

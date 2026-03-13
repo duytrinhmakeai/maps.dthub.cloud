@@ -63,7 +63,7 @@ export function ImportShapefile({
         <div>
           <div className="space-y-4">
             <div className="space-y-1">
-              <div className="font-bold">Shapefile components</div>
+              <div className="font-bold">Thành phần Shapefile</div>
               {Object.values(file.files)
                 .filter(Boolean)
                 .map((file, i) => {
@@ -81,7 +81,7 @@ export function ImportShapefile({
             <SimpleDialogActions
               secondary={secondary}
               onClose={onClose}
-              action="Import"
+              action="Nhập"
             />
           </FileWarning>
         </div>

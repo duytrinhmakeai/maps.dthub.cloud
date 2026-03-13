@@ -38,13 +38,13 @@ export default function AboutModal({ open }: { open: boolean }) {
 
   useEffect(() => {
     if (open) {
-      fetch('/next/about.md')
+      fetch('/about.md')
         .then((res) => res.text())
         .then((md) => {
           setMarkdown(md);
           setHeadings(extractHeadings(md));
         })
-        .catch(() => setMarkdown('Failed to load info.'));
+        .catch(() => setMarkdown('Không tải được thông tin.'));
     }
   }, [open]);
 
@@ -104,7 +104,7 @@ export default function AboutModal({ open }: { open: boolean }) {
   return (
     <div className="w-full h-full flex flex-col">
       {/* Header */}
-      <DialogHeader title="About geojson.io" titleIcon={InfoCircledIcon} />
+      <DialogHeader title="Giới thiệu DTHUB GEOJSON" titleIcon={InfoCircledIcon} />
       {/* Content Area */}
       <div className="flex gap-6 flex-1 min-h-0">
         {/* Sidebar Navigation */}

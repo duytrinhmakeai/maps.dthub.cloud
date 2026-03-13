@@ -5,6 +5,7 @@ import { styledInlineA, TextWell } from 'app/components/elements';
 import { InlineError } from 'app/components/inline_error';
 import { LabeledTextField } from 'app/core/components/LabeledTextField';
 import { MB_TO_BYTES } from 'app/lib/constants';
+import { t } from 'app/lib/locale';
 import { Form, Formik } from 'formik';
 import { useSetAtom } from 'jotai';
 import { useState } from 'react';
@@ -23,7 +24,7 @@ export function ImportURLDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <>
-      <DialogHeader title="Import from URL" titleIcon={GlobeIcon} />
+      <DialogHeader title="Nhập từ URL" titleIcon={GlobeIcon} />
       <Formik<UrlValue>
         onSubmit={async function onSubmit({ url }) {
           try {
@@ -31,7 +32,7 @@ export function ImportURLDialog({ onClose }: { onClose: () => void }) {
             const buffer = await res.arrayBuffer();
             if (buffer.byteLength > MB_TO_BYTES * MB_LIMIT) {
               setFormError(
-                `Files over ${MB_LIMIT}MB are not supported for URL input.`
+                `${t('Files over ')}${MB_LIMIT} ${t('MB are not supported for URL input.')}`
               );
               return;
             }
@@ -46,7 +47,7 @@ export function ImportURLDialog({ onClose }: { onClose: () => void }) {
               ])
             );
           } catch (_e) {
-            setFormError(`Could not load data from that URL.`);
+            setFormError(t('Could not load data from that URL.'));
           }
         }}
         initialValues={{
@@ -54,11 +55,11 @@ export function ImportURLDialog({ onClose }: { onClose: () => void }) {
         }}
       >
         <Form>
-          <LabeledTextField type="url" label="URL" name="url" />
+          <LabeledTextField type="url" label={t('URL')} name="url" />
           <div className="space-y-2">
             {formError && <InlineError>{formError}</InlineError>}
             <TextWell>
-              Load data from a URL. URLs must be public and need to support{' '}
+              Tải dữ liệu từ URL. URL phải công khai và hỗ trợ{' '}
               <a
                 className={styledInlineA}
                 href="https://enable-cors.org/"
@@ -70,10 +71,10 @@ export function ImportURLDialog({ onClose }: { onClose: () => void }) {
               .
             </TextWell>
             <TextWell>
-              You can use <code>?load=URL</code> to skip this dialog.
+              Có thể dùng <code>?load=URL</code> để bỏ qua hộp thoại này.
             </TextWell>
           </div>
-          <SimpleDialogActions onClose={onClose} action="Load" />
+          <SimpleDialogActions onClose={onClose} action="Tải" />
         </Form>
       </Formik>
     </>

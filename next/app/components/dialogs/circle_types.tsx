@@ -5,58 +5,55 @@ import { styledInlineA } from 'app/components/elements';
 export function CircleTypesDialog() {
   return (
     <>
-      <DialogHeader title="Circle types" titleIcon={CircleIcon} />
+      <DialogHeader title="Loại hình tròn" titleIcon={CircleIcon} />
       <div>
         <p>
-          geojson.io supports three different kinds of circles: Mercator,
-          Geodesic, and Degrees. How are these different, and when might you
-          want to use each of them?
+          DTHUB GEOJSON hỗ trợ ba loại hình tròn: Mercator, Trắc địa và Độ. Các
+          loại này khác nhau như thế nào và khi nào nên dùng từng loại?
         </p>
-        <div className="font-bold pb-1 pt-4">Mercator circles</div>
-        <i>A circle that looks like a circle</i>
+        <div className="font-bold pb-1 pt-4">Hình tròn Mercator</div>
+        <i>Hình tròn hiển thị đúng dạng tròn trên bản đồ</i>
         <p>
-          These are circles that will <em>look like circles</em> on the map.
-          They won't be ovals or semicircles: they’ll look like circles. This is
-          because they’re drawn according to the{' '}
+          Đây là hình tròn sẽ <em>hiển thị đúng dạng tròn</em> trên bản đồ.
+          Không bị méo thành hình elip hay nửa tròn. Điều này do chúng được vẽ
+          theo{' '}
           <a
             href="https://en.wikipedia.org/wiki/Web_Mercator_projection"
             className={styledInlineA}
           >
-            web mercator projection
+            phép chiếu Web Mercator
           </a>
-          . These circles will also look like circles on standard Mapbox,
-          Google, and other kinds of web maps.
+          . Các hình tròn này cũng hiển thị đúng dạng tròn trên Mapbox, Google
+          và các bản đồ web phổ biến khác.
         </p>
         <p className="pt-2">
-          Use this kind:{' '}
-          <i>when you want a circle that looks like a circle on a web map.</i>
+          Dùng loại này:{' '}
+          <i>khi bạn muốn hình tròn hiển thị đúng dạng tròn trên bản đồ web.</i>
         </p>
 
-        <div className="font-bold pb-1 pt-4">Geodesic circles</div>
-        <i>A circle with a radius</i>
+        <div className="font-bold pb-1 pt-4">Hình tròn trắc địa</div>
+        <i>Hình tròn có bán kính thực tế</i>
         <p>
-          These are circles with real-world radiuses. You can draw a geodesic
-          circle with a radius of "100 miles" or "1,000 meters" and it'll cover
-          that geographical area. On a web mercator map, and on most other kinds
-          of web maps, these circles will look elliptical, depending on where
-          they're located.
+          Đây là hình tròn có bán kính theo đơn vị thực tế. Bạn có thể vẽ hình
+          tròn trắc địa với bán kính &quot;100 dặm&quot; hoặc &quot;1.000
+          mét&quot; và nó sẽ bao phủ đúng vùng địa lý đó. Trên bản đồ Web
+          Mercator và hầu hết bản đồ web khác, các hình tròn này sẽ trông như
+          hình elip, tùy vị trí.
         </p>
         <p className="pt-2">
-          Use this kind:{' '}
-          <i>when you want a circle with a real-world definition.</i>
+          Dùng loại này:{' '}
+          <i>khi bạn muốn hình tròn có bán kính theo đơn vị thực tế.</i>
         </p>
 
-        <div className="font-bold pb-1 pt-4">Degree circles</div>
+        <div className="font-bold pb-1 pt-4">Hình tròn theo độ</div>
         <p>
-          These are circles with radiuses set in degrees longitude & latitude
-          units.
+          Đây là hình tròn có bán kính tính bằng đơn vị độ kinh độ và vĩ độ.
         </p>
         <p className="pt-2">
-          Use this kind:{' '}
+          Dùng loại này:{' '}
           <i>
-            when you want a circle that looks circular on an equirectangular
-            map, or if you’re trying to make a circle according to a decimal
-            degrees measurement..
+            khi bạn muốn hình tròn hiển thị đúng dạng tròn trên bản đồ
+            equirectangular, hoặc khi cần vẽ theo số đo độ thập phân.
           </i>
         </p>
       </div>

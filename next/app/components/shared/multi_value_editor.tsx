@@ -7,6 +7,7 @@ import {
   StyledPopoverContent
 } from 'app/components/elements';
 import { coordPropsAttr } from 'app/components/panels/feature_editor/property_row/value';
+import { t } from 'app/lib/locale';
 import type { MultiPair } from 'app/lib/multi_properties';
 import { pluralize } from 'app/lib/utils';
 import { Form, Formik } from 'formik';
@@ -65,7 +66,7 @@ function ValueList({ pair, onAccept }: Omit<MultiValueProps, 'x' | 'y'>) {
                 </div>
                 <div
                   className="text-xs font-mono"
-                  title="Features with this value"
+                  title={t('Features with this value')}
                 >
                   ({val[1]})
                 </div>
@@ -74,7 +75,7 @@ function ValueList({ pair, onAccept }: Omit<MultiValueProps, 'x' | 'y'>) {
           })}
         </div>
       </div>
-      <div className="pt-3 pb-2 text-xs">New value</div>
+      <div className="pt-3 pb-2 text-xs">{t('New value')}</div>
       <Formik
         initialValues={{ value: '' }}
         onSubmit={(formValues) => {
@@ -90,7 +91,7 @@ function ValueList({ pair, onAccept }: Omit<MultiValueProps, 'x' | 'y'>) {
               _size="xs"
             />
             <Button size="xs" type="submit">
-              Set
+              {t('Set')}
             </Button>
           </div>
         </Form>
@@ -106,7 +107,7 @@ export function MultiValueEditor({ pair, onAccept, x, y }: MultiValueProps) {
       <P.Root>
         <P.Trigger
           {...coordPropsAttr({ x, y })}
-          aria-label="Multiple values"
+          aria-label={t('Multiple values')}
           className="group
           text-left font-mono
           text-xs px-1.5 py-2

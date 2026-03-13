@@ -54,7 +54,7 @@ module.exports = {
         'mb-orange': {
           500: '#ff9b31'
         },
-        'mb-gray-dark': '#0e2127'
+        'mb-gray-dark': '#0a1929'
       },
       fontFamily: {
         sans: ['"Open Sans"', 'sans-serif']

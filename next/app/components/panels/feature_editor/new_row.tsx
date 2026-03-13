@@ -1,4 +1,5 @@
 import { PlusIcon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import { styledPropertyInput, styledTd } from 'app/components/elements';
 import { useRef, useState } from 'react';
 import { coordPropsAttr } from './property_row/value';
@@ -49,8 +50,8 @@ export function NewRow({
           ref={keyRef}
           type="text"
           className={styledPropertyInput('left')}
-          aria-label="New key"
-          placeholder="New key"
+          aria-label={t('New key')}
+          placeholder={t('New key')}
           spellCheck="false"
           value={newKey}
           onChange={(e) => setNewKey(e.currentTarget.value)}
@@ -63,8 +64,8 @@ export function NewRow({
         <input
           type="text"
           className={styledPropertyInput('right')}
-          aria-label="New value"
-          placeholder="New value"
+          aria-label={t('New value')}
+          placeholder={t('New value')}
           value={newValue}
           onChange={(e) => setNewValue(e.currentTarget.value)}
           onKeyUp={onKeyUp}
@@ -74,7 +75,7 @@ export function NewRow({
         <div className="flex items-center absolute top-1 bottom-1 right-1">
           <button
             type="button"
-            aria-label="Save property"
+            aria-label={t('Save property')}
             onClick={() => commit(newKey, newValue)}
             className="text-gray-500 focus:text-gray-700 hover:text-black
               dark:hover:text-white dark:focus:text-white p-1"

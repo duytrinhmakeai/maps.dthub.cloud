@@ -1,4 +1,5 @@
 import { GearIcon, Pencil2Icon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import { MapContext } from 'app/context/map_context';
 import { linearGradient } from 'app/lib/color';
 import { SCALE_UNITS, type ScaleUnit, zScaleUnit } from 'app/lib/constants';
@@ -37,7 +38,7 @@ function LegendTitle({ title }: { title: string }) {
       {title}
       <Button
         variant="quiet"
-        aria-label="Edit symbolization"
+        aria-label={t('Edit symbolization')}
         onClick={() => {
           setTab(TabOption.Symbolization);
         }}

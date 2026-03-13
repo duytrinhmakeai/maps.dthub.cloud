@@ -391,7 +391,7 @@ function FeatureTableInner({ data }: { data: Data }) {
             }}
           >
             <BarChartIcon />
-            {panelIsWide ? 'Stats' : ''}
+            {panelIsWide ? 'Thống kê' : ''}
           </E.Button>
           <div className="w-1 mr-1 border-r border-gray-300 dark:border-gray-700" />
           <P.Root>
@@ -422,7 +422,7 @@ function FeatureTableInner({ data }: { data: Data }) {
                         className={E.inputClass({ _size: 'xs' })}
                         name="search"
                         type="input"
-                        placeholder="Search"
+                        placeholder="Tìm kiếm"
                       />
                       <div className="absolute flex items-center top-0 bottom-0 right-1">
                         <E.Button
@@ -446,7 +446,7 @@ function FeatureTableInner({ data }: { data: Data }) {
                       </E.Button>
                     </P.Trigger>
                     <E.Button size="xs" type="submit">
-                      {panelIsWide ? 'Search' : <MagnifyingGlassIcon />}
+                      {panelIsWide ? 'Tìm' : <MagnifyingGlassIcon />}
                     </E.Button>
                   </div>
                   <E.PopoverContent2>
@@ -456,7 +456,7 @@ function FeatureTableInner({ data }: { data: Data }) {
                         className={E.styledSelect({ size: 'xs' })}
                         name="column"
                       >
-                        <option value={''}>Any column</option>:
+                        <option value={''}>Bất kỳ cột nào</option>:
                         {columns.map((column) => {
                           return (
                             <option key={column} value={column}>
@@ -470,7 +470,7 @@ function FeatureTableInner({ data }: { data: Data }) {
                         className={E.styledSelect({ size: 'xs' })}
                         name="geometryType"
                       >
-                        <option value={''}>Any geometry type</option>:
+                        <option value={''}>Bất kỳ loại hình học nào</option>:
                         {geometryTypes.map((type) => {
                           return (
                             <option key={type} value={type}>

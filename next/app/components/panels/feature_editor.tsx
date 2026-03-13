@@ -32,10 +32,10 @@ export default function FeatureEditor({ layout }: { layout: ResolvedLayout }) {
       style={{ transform: hasSelected ? 'translateY(0)' : 'translateY(110%)' }}
     >
       <h2 className="text-center py-1 px-3 focus:outline-none text-white dark:text-white bg-[#34495e]">
-        Feature Editor
+        Chỉnh sửa đối tượng
         <span className="text-sm text-[#c7c7c7]">
           {selectedFeatures.length > 1
-            ? ` (${selectedFeatures.length} features selected)`
+            ? ` (${selectedFeatures.length} đối tượng được chọn)`
             : ''}
         </span>
       </h2>

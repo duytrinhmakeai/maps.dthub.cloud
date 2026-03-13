@@ -57,8 +57,8 @@ export function ModeHints() {
 
   const hold = (shift: boolean = false) => (
     <div className="text-xs">
-      Hold {localizeKeybinding('Option', isMac)} to snap to existing features.
-      {shift ? 'Hold Shift to snap to right angles.' : null}
+      Giữ {localizeKeybinding('Option', isMac)} để bắt dính vào đối tượng có sẵn.
+      {shift ? ' Giữ Shift để bắt dính góc vuông.' : null}
     </div>
   );
 
@@ -67,8 +67,8 @@ export function ModeHints() {
       return (
         <ModeHint mode={mode.mode}>
           {selection.type === 'single'
-            ? 'Lift the mouse button to finish'
-            : 'Click and drag to draw a rectangle'}
+            ? 'Thả chuột để hoàn thành'
+            : 'Nhấp và kéo để vẽ hình chữ nhật'}
         </ModeHint>
       );
     }
@@ -82,13 +82,12 @@ export function ModeHints() {
         <ModeHint mode={mode.mode}>
           {selection.type === 'single' ? (
             <div>
-              Finish by clicking the starting point, double-clicking or hitting
-              Enter
+              Kết thúc bằng cách nhấp điểm đầu, nhấp đúp hoặc nhấn Enter
               <br />
               {hold(true)}
             </div>
           ) : (
-            'Click to start the polygon, then click to add each vertex'
+            'Nhấp để bắt đầu đa giác, sau đó nhấp để thêm từng đỉnh'
           )}
         </ModeHint>
       );
@@ -98,15 +97,15 @@ export function ModeHints() {
         if (mode.modeOptions?.hasResizedRectangle) {
           return (
             <ModeHint mode={mode.mode}>
-              Resizing a rectangle. Hold Cmd to edit as a polygon.
+              Đang đổi kích thước hình chữ nhật. Giữ Cmd để chỉnh sửa như đa giác.
             </ModeHint>
           );
         } else {
           return (
             <ModeHint mode={mode.mode}>
               <div>
-                Hold space bar & drag to move entire features. Hold option &
-                drag to rotate.
+                Giữ phím cách & kéo để di chuyển toàn bộ đối tượng. Giữ Option &
+                kéo để xoay.
                 <br />
                 {hold()}
               </div>
@@ -120,8 +119,8 @@ export function ModeHints() {
       return (
         <ModeHint mode={mode.mode}>
           {selection.type === 'single'
-            ? 'Lift the mouse button to finish'
-            : 'Click and drag to draw a circle'}
+            ? 'Thả chuột để hoàn thành'
+            : 'Nhấp và kéo để vẽ hình tròn'}
         </ModeHint>
       );
     }
@@ -130,12 +129,12 @@ export function ModeHints() {
         <ModeHint mode={mode.mode}>
           {selection.type === 'single' ? (
             <div>
-              End a line by double-clicking or hitting Enter
+              Kết thúc đường bằng nhấp đúp hoặc nhấn Enter
               <br />
               {hold(true)}
             </div>
           ) : (
-            'Click to start the line, then click to add each vertex'
+            'Nhấp để bắt đầu đường, sau đó nhấp để thêm từng đỉnh'
           )}
         </ModeHint>
       );

@@ -20,7 +20,7 @@ import { FeatureEditorFolderInner } from './feature_editor/feature_editor_folder
 const TAB_CONFIG = {
   [TabOption.Table]: {
     icon: <TableIcon className="inline-block align-text-bottom w-4 h-4" />,
-    label: 'Table'
+    label: 'Bảng'
   },
   [TabOption.JSON]: {
     icon: <CodeIcon className="inline-block align-text-bottom w-4 h-4" />,

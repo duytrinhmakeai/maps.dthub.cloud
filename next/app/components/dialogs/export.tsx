@@ -14,7 +14,6 @@ import {
   findType,
   fromGeoJSON
 } from 'app/lib/convert';
-import { pluralize } from 'app/lib/utils';
 import { lib } from 'app/lib/worker';
 import { Field, Form, Formik, type FormikHelpers } from 'formik';
 import { captureException } from 'integrations/errors';
@@ -51,31 +50,30 @@ function CSVOptions({
     <div className="space-y-3">
       <label className="block">
         <div>
-          <E.StyledLabelSpan>Geometry representation</E.StyledLabelSpan>
+          <E.StyledLabelSpan>Biểu diễn hình học</E.StyledLabelSpan>
         </div>
         <Field
           as="select"
           className={E.styledSelect({ size: 'sm' })}
           name="csvOptions.kind"
         >
-          <option value="lonlat">Longitude & latitude columns</option>
-          <option value="wkt">WKT Column</option>
-          <option value="geojson">GeoJSON Column</option>
-          <option value="polyline">Polyline Column</option>
+          <option value="lonlat">Cột kinh độ & vĩ độ</option>
+          <option value="wkt">Cột WKT</option>
+          <option value="geojson">Cột GeoJSON</option>
+          <option value="polyline">Cột Polyline</option>
         </Field>
       </label>
       {values.csvOptions?.kind === 'lonlat' && omittedFeatureCount ? (
         <E.TextWell variant="destructive">
-          CSV exports as "Longitude & latitude columns" will only include Point
-          & MultiPoint features. This export will be missing{' '}
-          {pluralize('feature', omittedFeatureCount)}. To export those features
-          as well, choose a different Geometry representation.
+          Xuất CSV dạng "Cột kinh độ & vĩ độ" chỉ bao gồm Point & MultiPoint.
+          Xuất này sẽ thiếu {omittedFeatureCount} đối tượng. Để xuất đầy đủ,
+          chọn Biểu diễn hình học khác.
         </E.TextWell>
       ) : null}
       {values.csvOptions?.kind === 'polyline' ? (
         <E.TextWell variant="destructive">
-          Exporting as polyline will only include LineString geometries, because
-          other geometries don’t have a representation as encoded polylines.
+          Xuất dạng polyline chỉ bao gồm LineString, vì các hình học khác
+          không có biểu diễn dạng polyline mã hóa.
         </E.TextWell>
       ) : null}
     </div>
@@ -88,35 +86,34 @@ export function GeoJSONOptions() {
       <div className="space-y-1">
         <label className="flex items-center">
           <E.FieldCheckbox type="checkbox" name="geojsonOptions.truncate" />
-          <div className="pl-2 text-sm">Truncate coordinates</div>
+          <div className="pl-2 text-sm">Làm tròn tọa độ</div>
         </label>
         <E.TextWell>
-          Limits coordinate precision to 6 decimal places, 10cm precision.
+          Giới hạn độ chính xác tọa độ 6 chữ số thập phân, độ chính xác ~10cm.
         </E.TextWell>
       </div>
       <div className="space-y-1">
         <label className="flex items-center">
           <E.FieldCheckbox type="checkbox" name="geojsonOptions.indent" />
-          <div className="pl-2 text-sm">Indent & format</div>
+          <div className="pl-2 text-sm">Canh lề & định dạng</div>
         </label>
         <E.TextWell>
-          Make this file more readable by indenting objects and adding
-          linebreaks.
+          Làm file dễ đọc hơn bằng thụt lề và xuống dòng.
         </E.TextWell>
       </div>
       <div className="space-y-1">
         <label className="flex items-center">
           <E.FieldCheckbox type="checkbox" name="geojsonOptions.addBboxes" />
-          <div className="pl-2 text-sm">Add BBOX to features</div>
+          <div className="pl-2 text-sm">Thêm BBOX vào đối tượng</div>
         </label>
         <E.TextWell>
-          Adds a <code>bbox</code> property to each Feature. This can be useful
-          if another application wants to speed up search and indexing.
+          Thêm thuộc tính <code>bbox</code> vào mỗi Feature. Hữu ích khi ứng
+          dụng khác cần tăng tốc tìm kiếm và lập chỉ mục.
         </E.TextWell>
       </div>
       <C.Root>
         <C.Trigger asChild>
-          <E.Button size="xs">Advanced options</E.Button>
+          <E.Button size="xs">Tùy chọn nâng cao</E.Button>
         </C.Trigger>
 
         <C.Content className="space-y-2 pl-2 pt-4">
@@ -130,13 +127,11 @@ export function GeoJSONOptions() {
                 <option value="RFC7946">RFC7946</option>
                 <option value="d3">D3</option>
               </Field>
-              <div className="pl-2 text-sm">Winding order</div>
+              <div className="pl-2 text-sm">Thứ tự winding</div>
             </label>
             <E.TextWell>
-              Advanced option: use the default for GeoJSON’s standard winding
-              order. You can use the opposite for compatibility with d3-geo,
-              which expects the opposite. You almost certainly want the default,
-              unless you are having issues using exported files with d3-geo.
+              Tùy chọn nâng cao: mặc định theo chuẩn GeoJSON. Dùng D3 nếu cần
+              tương thích với d3-geo. Thường nên dùng mặc định.
             </E.TextWell>
           </div>
 
@@ -146,10 +141,10 @@ export function GeoJSONOptions() {
                 type="checkbox"
                 name="geojsonOptions.includeId"
               />
-              <div className="pl-2 text-sm">Include @id</div>
+              <div className="pl-2 text-sm">Bao gồm @id</div>
             </label>
             <E.TextWell>
-              Adds an <code>@id</code> property to each Feature.
+              Thêm thuộc tính <code>@id</code> vào mỗi Feature.
             </E.TextWell>
           </div>
         </C.Content>
@@ -194,7 +189,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
             res,
             {
               extensions: type.extensions,
-              description: 'Save file',
+              description: 'Lưu file',
               mimeTypes: ['application/octet-stream']
             },
             null
@@ -218,7 +213,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
           })
           .run();
       }
-      toast.success('Saved');
+      toast.success('Đã lưu');
       onClose();
     } catch (_e) {
       // Expected
@@ -228,7 +223,10 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
   }
 
   const featureCount = root.children.length;
-  const dialogTitle = `Export ${pluralize('feature', featureCount)}`;
+  const dialogTitle =
+    featureCount === 1
+      ? `Xuất 1 đối tượng`
+      : `Xuất ${featureCount} đối tượng`;
 
   return (
     <>
@@ -256,7 +254,7 @@ export function ExportDialog({ onClose }: { onClose: () => void }) {
                     />
                   ) : null}
                 </div>
-                <SimpleDialogActions onClose={onClose} action="Export" />
+                <SimpleDialogActions onClose={onClose} action="Xuất" />
               </div>
             </Form>
           );

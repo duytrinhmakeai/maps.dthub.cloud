@@ -60,7 +60,7 @@ export function ImportDialog({
     onNext,
     secondary: hasNext
       ? {
-          action: 'Skip',
+          action: 'Bỏ qua',
           onClick: () => {
             props.onNext(null);
           }
@@ -71,7 +71,7 @@ export function ImportDialog({
   return (
     <>
       <DialogHeader
-        title={`Import ${truncate(
+        title={`Nhập ${truncate(
           file.type === 'file' ? file.file.name : 'Shapefile'
         )} ${progress}`}
         titleIcon={PlusCircledIcon}

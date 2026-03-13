@@ -1,4 +1,5 @@
 import { ExclamationTriangleIcon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import measureArea from '@turf/area';
 import { convertArea } from '@turf/helpers';
 import { Input, StyledLabelSpan } from 'app/components/elements';
@@ -23,7 +24,7 @@ export function PolygonArea({
 }) {
   const area = measureArea(geometry);
   if (area <= 0 || Number.isNaN(area)) return <PolygonAreaError />;
-  return <AreaDisplay label="Area square" area={area} />;
+  return <AreaDisplay label={t('Area square')} area={area} />;
 }
 
 export function PolygonAreaMulti({
@@ -37,7 +38,7 @@ export function PolygonAreaMulti({
   }
 
   if (area <= 0) return null;
-  return <AreaDisplay label="Total area square" area={area} />;
+  return <AreaDisplay label={t('Total area square')} area={area} />;
 }
 
 function AreaDisplay({ area, label }: { area: number; label: string }) {
@@ -49,7 +50,7 @@ function AreaDisplay({ area, label }: { area: number; label: string }) {
       <div className="flex items-center gap-x-2">
         <Input
           type="text"
-          aria-label="Area"
+          aria-label={t('Area')}
           readOnly
           value={convertArea(area, 'meters', areaUnits).toFixed(3)}
         />

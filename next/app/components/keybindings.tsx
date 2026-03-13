@@ -1,6 +1,7 @@
 import useFileSave from 'app/hooks/use_file_save';
 import { useMapKeybindings } from 'app/hooks/use_map_keybindings';
 import { useOpenFiles } from 'app/hooks/use_open_files';
+import { t } from 'app/lib/locale';
 import { captureException } from 'integrations/errors';
 import { useHotkeys } from 'integrations/hotkeys';
 import { useSetAtom } from 'jotai';
@@ -50,7 +51,7 @@ export function Keybindings() {
       (async () => {
         const either = await saveNative();
         return either
-          .ifLeft((error) => toast.error(error?.message || 'Could not save'))
+          .ifLeft((error) => toast.error(error?.message || t('Could not save')))
           .map((saved) => {
             if (saved) return;
             setDialogState(DialogHelpers.export());

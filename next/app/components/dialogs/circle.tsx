@@ -38,7 +38,7 @@ export function CircleDialog({
 
   return (
     <>
-      <DialogHeader title="Circle" titleIcon={CircleIcon} />
+      <DialogHeader title="Hình tròn" titleIcon={CircleIcon} />
       <Formik
         initialValues={{
           units: 'meters' as Units,
@@ -94,19 +94,19 @@ export function CircleDialog({
                 <label className="block">
                   <div>
                     <StyledLabelSpan>
-                      Type
+                      Loại
                       <span className="w-2 inline-flex"></span>
                       <Hint>
-                        Geodesic circles have a real-world radius. Mercator
-                        circles look like circles on the map. Degrees circles
-                        have a radius in decimal degrees.
+                        Hình tròn trắc địa có bán kính thực tế. Hình tròn
+                        Mercator hiển thị đúng dạng tròn trên bản đồ. Hình tròn
+                        theo độ có bán kính tính bằng độ thập phân.
                         <span
                           onClick={() => {
                             setDialogState(DialogHelpers.circleTypes());
                           }}
                           className={styledInlineA}
                         >
-                          More documentation.
+                          Xem thêm tài liệu.
                         </span>
                       </Hint>
                     </StyledLabelSpan>
@@ -117,9 +117,14 @@ export function CircleDialog({
                     className={`${styledSelect({ size: 'sm' })} w-full`}
                   >
                     {Object.values(CIRCLE_TYPE).map((type) => {
+                      const labels: Record<string, string> = {
+                        Mercator: 'Mercator',
+                        Geodesic: 'Trắc địa',
+                        Degrees: 'Độ'
+                      };
                       return (
                         <option key={type} value={type}>
-                          {type}
+                          {labels[type] ?? type}
                         </option>
                       );
                     })}
@@ -127,19 +132,19 @@ export function CircleDialog({
                 </label>
                 <label className="block">
                   <div>
-                    <StyledLabelSpan>Radius</StyledLabelSpan>
+                    <StyledLabelSpan>Bán kính</StyledLabelSpan>
                   </div>
                   <StyledField name="radius" className="w-full" type="number" />
                 </label>
 
                 {values.type === CIRCLE_TYPE.DEGREES ? (
-                  <div className="pt-7 text-sm">Decimal degrees</div>
+                  <div className="pt-7 text-sm">Độ thập phân</div>
                 ) : values.type === CIRCLE_TYPE.MERCATOR ? (
-                  <div className="pt-7 text-sm">Mercator meters</div>
+                  <div className="pt-7 text-sm">Mét Mercator</div>
                 ) : (
                   <label className="block">
                     <div>
-                      <StyledLabelSpan>Units</StyledLabelSpan>
+                      <StyledLabelSpan>Đơn vị</StyledLabelSpan>
                     </div>
                     <Field
                       as="select"
@@ -154,7 +159,7 @@ export function CircleDialog({
               <div className="flex flex-col sm:flex-row-reverse space-y-2 sm:space-y-0 sm:gap-x-3">
                 <SimpleDialogActions
                   variant="xs"
-                  action="Draw circle"
+                  action="Vẽ hình tròn"
                   onClose={onClose}
                 />
               </div>

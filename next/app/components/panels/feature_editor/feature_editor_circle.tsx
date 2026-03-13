@@ -1,4 +1,5 @@
 import { convertLength, type Units } from '@turf/helpers';
+import { t } from 'app/lib/locale';
 import { Button, inputClass, styledSelect } from 'app/components/elements';
 import { UnitOptionsGroups } from 'app/components/unit_select';
 import {
@@ -131,7 +132,7 @@ function UnitSelectField() {
       as="select"
       className={`${styledSelect({ size: 'sm' })} w-24`}
       name="units"
-      aria-label="Select units"
+      aria-label={t('Select units')}
       onChange={(e: ChangeEvent<HTMLInputElement>) => {
         const newValue = e.target.value as Units;
         setFieldValue(

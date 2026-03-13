@@ -20,7 +20,7 @@ export const NothingSelected = memo(function NothingSelected() {
   return (
     <div className="px-3 pt-3 overflow-y-auto pb-4 text-gray-900 dark:text-gray-300 flex-auto geojsonio-scrollbar">
       <div className="text-sm font-semibold pb-2">
-        Select a drawing tool from the menu
+        Chọn công cụ vẽ từ menu
       </div>
       <div
         className="grid gap-x-2 gap-y-4 items-start p-2 text-sm"
@@ -31,31 +31,30 @@ export const NothingSelected = memo(function NothingSelected() {
         <div className="pt-1">
           <DotFilledIcon />
         </div>
-        <div>Draw points by clicking</div>
+        <div>Vẽ điểm bằng cách nhấp chuột</div>
         <div className="pt-1">
           <Line />
         </div>
         <div>
-          Click to draw vertexes along a line. Finish the line by
-          double-clicking or pressing Enter or Escape.
+          Nhấp để vẽ các đỉnh dọc theo đường. Kết thúc đường bằng cách
+          nhấp đúp hoặc nhấn Enter hoặc Escape.
         </div>
         <div className="pt-1">
           <SvgPolygon />
         </div>
         <div>
-          Click to draw vertexes for a polygon. Finish the polygon by clicking
-          the first point or pressing Enter or Escape.
+          Nhấp để vẽ các đỉnh cho đa giác. Kết thúc đa giác bằng cách nhấp
+          vào điểm đầu tiên hoặc nhấn Enter hoặc Escape.
         </div>
         <div className="pt-1">
           <SquareIcon />
         </div>
         <div>
-          Draw a rectangle by clicking and dragging to define the rectangle's
-          size.
+          Vẽ hình chữ nhật bằng cách nhấp và kéo để xác định kích thước.
         </div>
       </div>
       <div className="pt-4 space-y-3">
-        <div className="text-sm font-semibold">Working with files</div>
+        <div className="text-sm font-semibold">Làm việc với tệp</div>
         <div className="flex items-center gap-x-2">
           <Button
             type="button"
@@ -64,7 +63,7 @@ export const NothingSelected = memo(function NothingSelected() {
             }}
           >
             <PlusIcon />
-            Import
+            Nhập
           </Button>
           <Button
             type="button"
@@ -73,7 +72,7 @@ export const NothingSelected = memo(function NothingSelected() {
             }}
           >
             <DownloadIcon />
-            Export
+            Xuất
           </Button>
         </div>
       </div>

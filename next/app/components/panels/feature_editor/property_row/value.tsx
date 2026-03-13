@@ -24,6 +24,7 @@ import {
 } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import * as E from 'app/components/elements';
+import { t } from 'app/lib/locale';
 import useResettable from 'app/hooks/use_resettable';
 import { asHTML, castExplicit, ExplicitCast } from 'app/lib/cast';
 import { geojsonioTheme } from 'app/lib/codemirror_theme';
@@ -399,7 +400,7 @@ function RichTextEditorInner(props: PropertyInputProps) {
                     name="href"
                     required
                     type="url"
-                    aria-label="URL"
+                    aria-label={t('URL')}
                     placeholder="https://…"
                     spellCheck="false"
                     autoCapitalize="false"
@@ -741,7 +742,7 @@ function PropertyJSONPreview({
   }, [value]);
   return (
     <P.Trigger
-      aria-label="Edit JSON property"
+      aria-label={t('Edit JSON property')}
       className={`h-8
       ${preview.kind === 'html' ? '' : 'font-mono'}
       text-left text-xs
@@ -845,7 +846,7 @@ function TextEditor({
           type="text"
           {...coordPropsAttr({ x, y })}
           className={E.styledPropertyInput(table ? 'table' : 'right')}
-          aria-label={`Value for: ${key}`}
+          aria-label={`${t('Value for')}: ${key}`}
           readOnly={readOnly}
           {...valueProps}
           ref={inputRef}

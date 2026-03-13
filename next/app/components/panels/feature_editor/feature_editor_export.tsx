@@ -1,4 +1,5 @@
 import { CopyIcon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import { Button, styledSelect } from 'app/components/elements';
 import { COPIERS } from 'app/lib/copiers';
 import { writeToClipboard } from 'app/lib/utils';
@@ -22,7 +23,7 @@ export const FeatureEditorExport = memo(function FeatureEditorExport({
   const onCopy = useCallback(async function onCopy(values: CopyForm) {
     if (lastFeature.current.feature.geometry === null) {
       return toast.error(
-        'Could not copy, because this feature has no geometry'
+        t('Could not copy, because this feature has no geometry')
       );
     }
     await toast.promise(
@@ -34,9 +35,9 @@ export const FeatureEditorExport = memo(function FeatureEditorExport({
         )
       ),
       {
-        loading: 'Copying…',
-        success: 'Copied',
-        error: 'Failed to copy. Try again?'
+        loading: t('Copying…'),
+        success: t('Copied'),
+        error: t('Failed to copy. Try again?')
       }
     );
   }, []);

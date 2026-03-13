@@ -12,6 +12,7 @@ import { useCallback, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { dataAtom, selectedFeaturesAtom, selectionAtom } from 'state/jotai';
 import { type IWrappedFeature, UWrappedFeature } from 'types';
+import { t } from 'app/lib/locale';
 import { useZoomTo } from './use_zoom_to';
 
 export function stringifyFeatures(selectedFeatures: IWrappedFeature[]): Maybe<{
@@ -68,9 +69,9 @@ export function useClipboard() {
               track: 'cut-features'
             }),
             {
-              loading: 'Cutting features…',
-              error: 'Failed to cut features',
-              success: 'Cut features'
+              loading: t('Cutting features…'),
+              error: t('Failed to cut features'),
+              success: t('Cut features')
             }
           );
           return;
@@ -90,7 +91,7 @@ export function useClipboard() {
       stringifyFeatures(selectedFeatures).ifJust(({ data, message }) => {
         e.preventDefault();
         clipboardData.setData('text/plain', data);
-        toast.success(message);
+        toast.success(t(message));
       });
     }, [])
   );
@@ -111,17 +112,17 @@ export function useClipboard() {
             type: 'geojson'
           },
           Comlink.proxy(() => {}),
-          'Imported text'
+          t('Imported text')
         ).then((result) => {
           return result.caseOf({
             Left(err) {
               toast.error(
-                `Tried to import pasted GeoJSON, but: ${err.message}`
+                `${t('Tried to import pasted GeoJSON, but: ')}${err.message}`
               );
               return Promise.resolve();
             },
             Right: async (result) => {
-              toast.success('Pasted features onto map');
+              toast.success(t('Pasted features onto map'));
               const extent = getExtent(flattenResult(await result));
               return zoomTo(extent);
             }

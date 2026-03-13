@@ -58,19 +58,19 @@ export function ErrorFallback(props: ErrorData) {
   return (
     <div className="max-w-xl p-4">
       <TextWell size="md">
-        Sorry, an unexpected error occurred. If this keeps happening, consider
-        opening a bug report issue{' '}
+        Xin lỗi, đã xảy ra lỗi không mong muốn. Nếu vấn đề tiếp tục, vui lòng
+        {' '}
         <a
           href="https://github.com/mapbox/geojson.io/issues"
           className={styledInlineA}
         >
-          on GitHub
+          báo lỗi trên GitHub
         </a>
         .
       </TextWell>
       {props.resetError ? (
         <div className="pt-2">
-          <Button onClick={() => props.resetError()}>Retry</Button>
+          <Button onClick={() => props.resetError()}>Thử lại</Button>
         </div>
       ) : null}
     </div>
@@ -143,7 +143,7 @@ export function Loading({ size = 'sm' }: { size?: B3Size }) {
       )}
     >
       <SymbolIcon className="animate-spin" />
-      <span className="ml-2">Loading…</span>
+      <span className="ml-2">Đang tải…</span>
     </div>
   );
 }

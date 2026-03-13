@@ -1,4 +1,5 @@
 import { ChevronLeftIcon, ChevronRightIcon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import { useMove } from '@react-aria/interactions';
 import { TContent } from 'app/components/elements';
 import clsx from 'clsx';
@@ -162,7 +163,7 @@ export const Resizer = memo(function ResizerInner({ side }: { side: Side }) {
         type="button"
         role="separator"
         aria-orientation="vertical"
-        aria-label="Resize panel"
+        aria-label={t('Resize panel')}
         tabIndex={0}
         style={{
           cursor: 'col-resize',
@@ -217,7 +218,7 @@ function PanelToggle({ side }: { side: Side }) {
     <T.Root>
       <T.Trigger
         onClick={togglePanel}
-        aria-label="Show panel"
+        aria-label={t('Show panel')}
         className={clsx(
           side === 'right' ? 'right-0' : 'left-0',
           side === 'right'
@@ -235,7 +236,7 @@ function PanelToggle({ side }: { side: Side }) {
       </T.Trigger>
       <T.Portal>
         <TContent>
-          <div className="whitespace-nowrap">Expand panel</div>
+          <div className="whitespace-nowrap">{t('Expand panel')}</div>
         </TContent>
       </T.Portal>
     </T.Root>

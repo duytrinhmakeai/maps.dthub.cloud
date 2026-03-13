@@ -72,8 +72,27 @@ export type IStyleConfigUrl = z.infer<typeof zStyleConfigUrl>;
 export type IStyleConfigJson = z.infer<typeof zStyleConfigJson>;
 export type IStyleConfig = IStyleConfigUrl | IStyleConfigJson;
 
+/** Các style Mapbox (không dùng tile raster) */
+export const MAPBOX_STYLE_IDS = [
+  'STANDARD_LIGHT',
+  'STANDARD_DARK',
+  'STANDARD',
+  'STANDARD_SATELLITE',
+  'OUTDOORS'
+] as const;
+
+/** Chế độ sáng/tối cho Cesium 3D */
+export type CesiumLightMode = 'day' | 'night';
+
 export interface StyleOptions {
   labelVisibility: boolean;
+  show3dObjects?: boolean;
+  /** Bản đồ 3D - chế độ xem địa cầu (globe projection) */
+  globeMode?: boolean;
+  /** Lưu style Mapbox trước khi bật globe để khôi phục khi tắt */
+  styleBeforeGlobeMode?: string;
+  /** Sáng/Tối cho Cesium - mặc định 'day' */
+  cesiumLightMode?: CesiumLightMode;
 }
 
 export interface IWrappedFeature<T = Feature> {

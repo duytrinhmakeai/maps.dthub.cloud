@@ -17,24 +17,24 @@ import type {
  */
 export const DIALOG_CONFIGS = {
   quickswitcher: {
-    title: 'Search',
-    description: 'Search locations, addresses, POIs or features'
+    title: 'Tìm kiếm',
+    description: 'Tìm địa điểm, địa chỉ, POI hoặc đối tượng'
   },
   export: {
-    title: 'Export',
-    description: 'Export features: choose export options'
+    title: 'Xuất',
+    description: 'Xuất đối tượng: chọn tùy chọn xuất'
   },
   about: {
-    title: 'About',
-    description: 'About this application'
+    title: 'Giới thiệu',
+    description: 'Về ứng dụng này'
   },
   from_url: {
-    title: 'Import from URL',
-    description: 'Load GeoJSON data from a URL'
+    title: 'Nhập từ URL',
+    description: 'Tải dữ liệu GeoJSON từ URL'
   },
   circle_types: {
-    title: 'Circle Type',
-    description: 'Choose circle creation method'
+    title: 'Loại hình tròn',
+    description: 'Chọn phương pháp tạo hình tròn'
   }
 } as const;
 
@@ -72,29 +72,29 @@ export const DialogHelpers = {
   // Dialogs that require additional data
   import: (files: FileGroups): DialogStateImport => ({
     type: 'import',
-    title: 'Import',
-    description: 'Import data from files',
+    title: 'Nhập',
+    description: 'Nhập dữ liệu từ tệp',
     files
   }),
 
   importNotes: (result: ConvertResult): DialogStateImportNotes => ({
     type: 'import_notes',
-    title: 'Import Notes',
-    description: 'Review import warnings and notes',
+    title: 'Ghi chú nhập',
+    description: 'Xem cảnh báo và ghi chú khi nhập',
     result
   }),
 
   castProperty: (column: string): DialogStateCastProperty => ({
     type: 'cast_property',
-    title: 'Convert Property',
-    description: `Convert property type for ${column}`,
+    title: 'Chuyển đổi thuộc tính',
+    description: `Chuyển loại thuộc tính cho ${column}`,
     column
   }),
 
   buffer: (features: IWrappedFeature[]): DialogStateBuffer => ({
     type: 'buffer',
-    title: 'Buffer',
-    description: 'Create a buffer on this feature',
+    title: 'Vùng đệm',
+    description: 'Tạo vùng đệm cho đối tượng này',
     features
   }),
 
@@ -102,15 +102,15 @@ export const DialogHelpers = {
     features: IWrappedFeature<IFeature<SimplifySupportedGeometry>>[]
   ): DialogStateSimplify => ({
     type: 'simplify',
-    title: 'Simplify',
-    description: 'Simplify feature geometry',
+    title: 'Đơn giản hóa',
+    description: 'Đơn giản hóa hình học đối tượng',
     features
   }),
 
   circle: (position: Pos2): DialogStateCircle => ({
     type: 'circle',
-    title: 'Create Circle',
-    description: 'Configure circle parameters',
+    title: 'Tạo hình tròn',
+    description: 'Cấu hình tham số hình tròn',
     position
   })
 };

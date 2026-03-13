@@ -7,6 +7,7 @@ import { dataAtom, dialogAtom } from 'state/jotai';
 import { DialogHelpers } from 'state/dialog_helpers';
 import { StylesPopover } from './styles/popover';
 import { useOpenFiles } from 'app/hooks/use_open_files';
+import { t } from 'app/lib/locale';
 
 export const Visual = memo(function Visual() {
   const setDialogState = useSetAtom(dialogAtom);
@@ -18,29 +19,29 @@ export const Visual = memo(function Visual() {
     <div className="flex items-center">
       <E.Button
         variant="quiet"
-        aria-label="Search"
+        aria-label={t('Import')}
         onClick={() => {
           return openFiles();
         }}
       >
-        Import
+        Nhập
       </E.Button>
       <E.Button
         variant="quiet"
-        aria-label="Export"
+        aria-label={t('Export')}
         disabled={!hasFeatures}
         onClick={() => {
           setDialogState(DialogHelpers.export());
         }}
       >
-        Export
+        Xuất
       </E.Button>
 
       <T.Root>
         <Popover.Root>
           <div className="h-10 w-10 p-1 flex items-stretch">
             <T.Trigger asChild>
-              <Popover.Trigger aria-label="Layers" asChild>
+              <Popover.Trigger aria-label={t('Layers')} asChild>
                 <E.Button variant="quiet">
                   <LayersIcon />
                 </E.Button>
@@ -54,7 +55,7 @@ export const Visual = memo(function Visual() {
           </E.PopoverContent2>
         </Popover.Root>
         <E.TContent side="bottom">
-          <span className="whitespace-nowrap">Change Basemap</span>
+          <span className="whitespace-nowrap">Đổi bản đồ nền</span>
         </E.TContent>
       </T.Root>
       <T.Root>
@@ -62,14 +63,14 @@ export const Visual = memo(function Visual() {
           <T.Trigger asChild>
             <E.Button
               variant="quiet"
-              aria-label="About"
+              aria-label={t('About')}
               onClick={() => setDialogState(DialogHelpers.about())}
             >
               <InfoCircledIcon />
             </E.Button>
           </T.Trigger>
           <E.TContent side="bottom">
-            <span className="whitespace-nowrap">About geojson.io</span>
+            <span className="whitespace-nowrap">Giới thiệu DTHUB GEOJSON</span>
           </E.TContent>
         </div>
       </T.Root>

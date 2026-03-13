@@ -1,4 +1,5 @@
 import { LinkNone2Icon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import type { ActionProps } from 'app/components/context_actions/action_item';
 import {
   SendToBack16,
@@ -63,9 +64,9 @@ export function useMultiActions(
         return toast.promise(
           work,
           {
-            loading: 'Calculating',
-            success: 'Done',
-            error: 'Failed to compute'
+            loading: t('Calculating'),
+            success: t('Done'),
+            error: t('Failed to compute')
           },
           {
             loading: { duration: Infinity },
@@ -79,7 +80,7 @@ export function useMultiActions(
 
   const mergeAction = {
     applicable: true,
-    label: mergeFeaturesMessage(selectedFeatures),
+    label: t(mergeFeaturesMessage(selectedFeatures)),
     icon: <LinkNone2Icon />,
     onSelect: async function doMerge() {
       const [first, ...rest] = selectedWrappedFeatures;
@@ -98,9 +99,9 @@ export function useMultiActions(
 
   return [
     mergeAction,
-    makeBooleanAction('union', 'Union', <ShapeUnite16 />),
-    makeBooleanAction('intersection', 'Intersection', <ShapeIntersect16 />),
-    makeBooleanAction('difference', 'Subtract', <SendToBack16 />)
+    makeBooleanAction('union', t('Union'), <ShapeUnite16 />),
+    makeBooleanAction('intersection', t('Intersection'), <ShapeIntersect16 />),
+    makeBooleanAction('difference', t('Subtract'), <SendToBack16 />)
   ];
 }
 

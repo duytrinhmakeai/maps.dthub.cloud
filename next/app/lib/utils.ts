@@ -14,7 +14,7 @@ import type { SafeParseReturnType, z } from 'zod';
  * the style in the future it can be changed in one place.
  */
 export function formatTitle(title: string): string {
-  return `${title} | geojson.io`;
+  return `${title} | DTHUB GEOJSON`;
 }
 
 /**
@@ -173,6 +173,32 @@ export function toggleByValue<T>(list: readonly T[], item: T) {
 const IRREGS: { [key: string]: string } = {
   geometry: 'geometries'
 } as const;
+
+/** Vietnamese: word không đổi khi plural (1 đối tượng, 2 đối tượng) */
+const VI_WORDS: Record<string, string> = {
+  feature: 'đối tượng',
+  features: 'đối tượng',
+  issue: 'vấn đề',
+  issues: 'vấn đề',
+  Vertex: 'Đỉnh',
+  Vertices: 'Đỉnh',
+  vertex: 'đỉnh',
+  vertices: 'đỉnh',
+  geometry: 'hình học',
+  geometries: 'hình học',
+  number: 'số',
+  numbers: 'số',
+  string: 'chuỗi',
+  strings: 'chuỗi',
+  boolean: 'boolean',
+  'other value': 'giá trị khác',
+  'other values': 'giá trị khác',
+  'unique value': 'giá trị duy nhất',
+  'unique values': 'giá trị duy nhất'
+};
+
+const LOCALE = 'vi';
+
 /**
  * Pluralize or singularize a word based on the passed in count.
  *
@@ -187,6 +213,10 @@ export function pluralize(
   inclusive = true,
   irregular: string | undefined = undefined
 ) {
+  if (LOCALE === 'vi') {
+    const viWord = VI_WORDS[word] ?? VI_WORDS[word.toLowerCase()] ?? word;
+    return (inclusive ? `${count.toLocaleString('vi-VN')} ` : '') + viWord;
+  }
   if (!irregular && word in IRREGS) irregular = IRREGS[word];
   const pluralized = count === 1 ? word : irregular ? irregular : `${word}s`;
   return (inclusive ? `${count.toLocaleString()} ` : '') + pluralized;

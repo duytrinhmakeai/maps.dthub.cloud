@@ -1,4 +1,5 @@
 import { DownloadIcon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import { DialogHeader } from 'app/components/dialog';
 import {
   Button,
@@ -44,16 +45,16 @@ export function ExportCodeDialog({ onClose }: { onClose: () => void }) {
   const { symbolization } = meta;
   return (
     <>
-      <DialogHeader title="Export style expression" titleIcon={DownloadIcon} />
+      <DialogHeader title={t('Export style expression')} titleIcon={DownloadIcon} />
       {symbolization ? (
         <CopySymbolization symbolization={symbolization} />
       ) : (
-        <div>There is no symbolization to copy for this feature.</div>
+        <div>{t('There is no symbolization to copy for this feature.')}</div>
       )}
 
       <div className="pt-6 pb-1 flex flex-col sm:flex-row-reverse space-y-2 sm:space-y-0 sm:gap-x-3">
         <Button type="button" onClick={onClose}>
-          Done
+          {t('Done')}
         </Button>
       </div>
     </>

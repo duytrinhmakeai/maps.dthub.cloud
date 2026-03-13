@@ -1,4 +1,5 @@
 import { Cross1Icon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import type { IconProps } from '@radix-ui/react-icons/dist/types';
 import { Dialog as D } from 'radix-ui';
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
@@ -24,7 +25,7 @@ export function DialogHeader({
       <TitleIcon />
       <div className="truncate flex-auto">{title}</div>
       <D.Close
-        aria-label="Close"
+        aria-label={t('Close')}
         className="text-gray-500 shrink-0
                   focus:bg-gray-200 dark:focus:bg-black
                   hover:text-black dark:hover:text-white"

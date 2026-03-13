@@ -22,6 +22,7 @@ import toast from 'react-hot-toast';
 import { USelection } from 'state';
 import { dialogAtom } from 'state/dialog_state';
 import { DialogHelpers } from 'state/dialog_helpers';
+import { t } from 'app/lib/locale';
 import { selectionAtom } from 'state/jotai';
 import type {
   Geometry,
@@ -54,7 +55,7 @@ export function useSingleActions(
   }) as IWrappedFeature<IFeature<Polygon>>[];
 
   const toLineAction = {
-    label: 'Convert to line',
+    label: t('Convert to line'),
     icon: <BorderSolidIcon />,
     applicable: !!toLineFeatures.length,
     onSelect: async function doPolygonToLine() {
@@ -77,7 +78,7 @@ export function useSingleActions(
     }
   );
   const simplifyAction = {
-    label: 'Simplify',
+    label: t('Simplify'),
     applicable: !!simplifiableFeatures.length,
     icon: <CornersIcon />,
     //eslint-disable-next-line
@@ -91,7 +92,7 @@ export function useSingleActions(
     selectedWrappedFeatures[0].feature.geometry?.type === 'Point'
   );
   const addConvexHullAction = {
-    label: 'Add convex hull',
+    label: t('Add convex hull'),
     applicable: canConvexHull,
     icon: <ConvexIcon />,
     onSelect: async function doConvexHull() {
@@ -124,7 +125,7 @@ export function useSingleActions(
     return type !== 'Point' && type !== 'MultiPoint';
   }) as IWrappedFeature<IFeature<Exclude<Geometry, Point | MultiPoint>>>[];
   const toPointsAction = {
-    label: 'Convert to points',
+    label: t('Convert to points'),
     applicable: !!toPointsFeatures.length,
     icon: <DotFilledIcon />,
     onSelect: async function doGeometryToPoints() {
@@ -154,7 +155,7 @@ export function useSingleActions(
     selectedWrappedFeatures[0].feature.geometry?.type !== 'Point';
   const extentBoxAction = {
     applicable: canExtent,
-    label: 'Add extent box',
+    label: t('Add extent box'),
     icon: <BoxModelIcon />,
     onSelect: async function doExtentBox() {
       const extent = getExtent(selectedWrappedFeatures.map((wf) => wf.feature));
@@ -188,7 +189,7 @@ export function useSingleActions(
     selection.parts.length
   );
   const splitLineAction = {
-    label: 'Split line at vertex',
+    label: t('Split line at vertex'),
     applicable: canSplitLine,
     icon: <BorderDashedIcon />,
     onSelect: async function doSplitLine() {
@@ -246,7 +247,7 @@ export function SingleActions({
     <ActionItem
       as={as}
       action={{
-        label: 'No actions available',
+        label: t('No actions available'),
         icon: <ValueNoneIcon />,
         applicable: true,
         onSelect: () => {

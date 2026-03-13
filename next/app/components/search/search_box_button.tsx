@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from 'app/lib/locale';
 import { MagnifyingGlassIcon } from '@radix-ui/react-icons';
 import * as E from 'app/components/elements';
 import { dialogAtom } from 'state/jotai';
@@ -19,14 +20,14 @@ const SearchBoxButton = () => {
           <E.Button
             className="py-2 w-[200px] bg-white rounded-lg border border-gray-300 flex justify-between align-items cursor-text hover:bg-white hover:border-purple-500 "
             variant="quiet"
-            aria-label="Search"
+            aria-label={t('Search')}
             onClick={() => {
               setDialogState(DialogHelpers.quickswitcher());
             }}
           >
             <div className="flex items-center">
               <MagnifyingGlassIcon />
-              <span className="ml-2 text-gray-400">Search</span>
+              <span className="ml-2 text-gray-400">{t('Search')}</span>
             </div>
 
             <span className="text-gray-400 txt-bold">⌘K</span>
@@ -34,7 +35,7 @@ const SearchBoxButton = () => {
         </T.Trigger>
         <E.TContent>
           <div className="flex items-center gap-x-2">
-            Search{' '}
+            {t('Search')}{' '}
             <E.Keycap>{localizeKeybinding(SEARCH_KEYBINDING, isMac)}</E.Keycap>
           </div>
         </E.TContent>

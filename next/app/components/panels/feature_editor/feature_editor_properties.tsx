@@ -9,6 +9,7 @@ import { castExplicit, type ExplicitCast } from 'app/lib/cast';
 import { deletePropertyKey } from 'app/lib/map_operations/delete_property_key';
 import { updatePropertyKey } from 'app/lib/map_operations/update_property_key';
 import { updatePropertyValue } from 'app/lib/map_operations/update_property_value';
+import { t } from 'app/lib/locale';
 import { extractPropertyKeys } from 'app/lib/multi_properties';
 import { usePersistence } from 'app/lib/persistence/context';
 import type { IPersistence } from 'app/lib/persistence/ipersistence';
@@ -58,7 +59,7 @@ export const FeatureEditorProperties = memo(function FeatureEditorProperties({
 
   return (
     <PanelDetails
-      title="Properties"
+      title={t('Properties')}
       variant="fullwidth"
       accessory={<ShowAllToggle />}
     >

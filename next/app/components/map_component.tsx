@@ -26,6 +26,7 @@ import {
   useState
 } from 'react';
 import {
+  activeStyleIdAtom,
   cursorStyleAtom,
   dataAtom,
   ephemeralStateAtom,
@@ -47,6 +48,7 @@ import { useAtom, useAtomValue } from 'jotai';
 import { useAtomCallback } from 'jotai/utils';
 import { LastSearchResult } from './search/last_search_result';
 import { ModeHints } from './mode_hints';
+import { CesiumMapComponent } from './cesium_map_component';
 
 mapboxgl.accessToken = env.MAPBOX_TOKEN;
 
@@ -98,6 +100,8 @@ export const MapComponent = memo(function MapComponent({
   const ephemeralState = useAtomValue(ephemeralStateAtom);
   const mode = useAtomValue(modeAtom);
   const [cursor, setCursor] = useAtom(cursorStyleAtom);
+  const activeStyleId = useAtomValue(activeStyleIdAtom);
+  const cesiumVisible = styleOptions.globeMode === true;
 
   // Refs
   const mapRef: React.MutableRefObject<PMap | null> = useRef<PMap>(null);
@@ -373,12 +377,24 @@ export const MapComponent = memo(function MapComponent({
     [setContextInfo]
   );
 
+  const onCesiumCameraSync = useCallback(
+    (center: [number, number], zoom: number) => {
+      if (map?.map) {
+        map.map.flyTo({ center, zoom, duration: 0 });
+        map.map.resize();
+      }
+    },
+    [map]
+  );
+
   return (
     <CM.Root modal={false} onOpenChange={onOpenChange}>
       <CM.Trigger asChild onContextMenu={onContextMenu}>
-        <div
-          className={clsx(
-            'top-0 bottom-0 left-0 right-0 mapboxgl-map',
+        <div className="relative w-full h-full min-h-0">
+          <div
+            className={clsx(
+            'absolute inset-0 mapboxgl-map',
+            cesiumVisible && '!hidden',
             cursor === 'move'
               ? 'cursor-move'
               : {
@@ -394,10 +410,15 @@ export const MapComponent = memo(function MapComponent({
           )}
           ref={mapDivRef}
           data-testid="map"
-          style={{
-            position: 'absolute'
-          }}
         ></div>
+          <CesiumMapComponent
+            map={map ?? null}
+            imageryStyleId={activeStyleId}
+            visible={cesiumVisible}
+            lightMode={styleOptions.cesiumLightMode ?? 'day'}
+            onCameraSync={onCesiumCameraSync}
+          />
+        </div>
       </CM.Trigger>
       <MapContextMenu contextInfo={contextInfo} />
       <LastSearchResult />

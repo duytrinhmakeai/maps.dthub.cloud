@@ -68,7 +68,7 @@ function MaybeContinue({ contextInfo }: { contextInfo: ContextInfo }) {
         const { wrappedFeature, direction } = continuation;
         const newFeature = continueFeature(wrappedFeature.feature, direction);
         transact({
-          note: 'Continued a feature',
+          note: 'Tiếp tục đối tượng',
           putFeatures: [
             {
               ...wrappedFeature,
@@ -87,7 +87,7 @@ function MaybeContinue({ contextInfo }: { contextInfo: ContextInfo }) {
       }}
     >
       <CommitIcon />
-      Continue line
+      Tiếp tục đường
     </CMItem>
   );
 }
@@ -107,7 +107,7 @@ export const MapContextMenu = memo(function MapContextMenu({
             {contextInfo.features.features.length ? (
               <CM.Sub>
                 <CMSubTriggerItem>
-                  Select
+                  Chọn
                   <ArrowRightIcon />
                 </CMSubTriggerItem>
                 <CMSubContent>
@@ -120,7 +120,7 @@ export const MapContextMenu = memo(function MapContextMenu({
             {contextInfo.selectedFeatures.length ? (
               <CM.Sub>
                 <CMSubTriggerItem>
-                  Operations
+                  Thao tác
                   <ArrowRightIcon />
                 </CMSubTriggerItem>
 
@@ -136,8 +136,8 @@ export const MapContextMenu = memo(function MapContextMenu({
                       ({ data, message }) => {
                         toast
                           .promise(writeToClipboard(data), {
-                            loading: 'Copying…',
-                            error: 'Failed to copy',
+                            loading: 'Đang sao chép…',
+                            error: 'Sao chép thất bại',
                             success: message
                           })
                           .catch((e) => {
@@ -147,7 +147,7 @@ export const MapContextMenu = memo(function MapContextMenu({
                     );
                   }}
                 >
-                  Copy as GeoJSON
+                  Sao chép dạng GeoJSON
                   <ClipboardCopyIcon />
                 </CMItem>
               </CM.Sub>
@@ -162,7 +162,7 @@ export const MapContextMenu = memo(function MapContextMenu({
             }
           }}
         >
-          Draw circle here
+          Vẽ hình tròn tại đây
           <CircleIcon />
         </CMItem>
       </CMContent>

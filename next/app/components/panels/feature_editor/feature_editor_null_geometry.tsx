@@ -1,4 +1,5 @@
 import { ExclamationTriangleIcon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import {
   Button,
   StyledPopoverContent,
@@ -20,15 +21,15 @@ export const FeatureEditorNullGeometry = memo(
     if (wrappedFeature.feature.geometry) return null;
 
     return (
-      <PanelDetailsCollapsible title="Null geometry" atom={panelNullOpen}>
+        <PanelDetailsCollapsible title={t('Null geometry')} atom={panelNullOpen}>
         <TextWell size="xs">
           <ExclamationTriangleIcon className="inline-block w-3 h-3 mr-1" />
-          This feature has no geometry information.
+          {t('This feature has no geometry information.')}
         </TextWell>
         <div className="pt-2">
           <P.Root>
             <P.Trigger asChild>
-              <Button size="xs">Add geometry</Button>
+              <Button size="xs">{t('Add geometry')}</Button>
             </P.Trigger>
             <StyledPopoverContent size="xs">
               <Modes replaceGeometryForId={wrappedFeature.id} />

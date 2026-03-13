@@ -1,4 +1,5 @@
 import { FILE_TYPES } from 'app/lib/convert';
+import { t } from 'app/lib/locale';
 import { ErrorMessage, Field } from 'formik';
 import { styledSelect } from './elements';
 import { InlineError } from './inline_error';
@@ -27,7 +28,7 @@ export function SelectFileTypeField({
     <Field
       as="select"
       name={name}
-      aria-label="File format"
+      aria-label={t('File format')}
       className={`${styledSelect({ size: 'md' })}w-full`}
     >
       {applicableTypes.map((type) =>
@@ -53,7 +54,7 @@ export function SelectFileType({
     <>
       <label className="block pt-2 space-y-2">
         <div className="text-sm text-gray-700 dark:text-gray-300 flex items-center justify-between">
-          File format
+          Định dạng file
         </div>
         <SelectFileTypeField
           name={name}

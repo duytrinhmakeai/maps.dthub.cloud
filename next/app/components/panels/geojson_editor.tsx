@@ -5,6 +5,7 @@ import isEqual from 'lodash/isEqual';
 import debounce from 'lodash/debounce';
 import { Button } from 'app/components/elements';
 import { CopyIcon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import { writeToClipboard } from 'app/lib/utils';
 import { toast } from 'react-hot-toast';
 import { linter, lintGutter } from '@codemirror/lint';
@@ -161,18 +162,18 @@ export function GeoJSONEditor({
               await toast.promise(
                 writeToClipboard(JSON.stringify(value, null, 2)),
                 {
-                  loading: 'Copying…',
-                  success: 'Copied',
-                  error: 'Failed to copy. Try again?'
+                  loading: t('Copying…'),
+                  success: t('Copied'),
+                  error: t('Failed to copy. Try again?')
                 }
               );
             }}
             className="transition-opacity opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto bg-white sticky top-2 right-2"
-            title="Copy JSON to clipboard"
+            title={t('Copy JSON to clipboard')}
             size="xs"
           >
             <CopyIcon />
-            Copy
+            {t('Copy')}
           </Button>
         </div>
       </div>

@@ -52,7 +52,7 @@ function CircleMenu() {
           </Button>
         </DD.Trigger>
         <DDContent>
-          <DDLabel>Circle type</DDLabel>
+          <DDLabel>Loại hình tròn</DDLabel>
           {[
             CIRCLE_TYPE.MERCATOR,
             CIRCLE_TYPE.GEODESIC,
@@ -90,7 +90,7 @@ function CircleMenu() {
             }}
           >
             <QuestionMarkCircledIcon className="h-3 w-3" />{' '}
-            <span className="text-xs">Help</span>
+            <span className="text-xs">Trợ giúp</span>
           </StyledItem>
         </DDContent>
       </DD.Root>

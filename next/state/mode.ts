@@ -56,12 +56,12 @@ export const MODE_INFO: Record<
     label: string;
   }
 > = {
-  [Mode.NONE]: { label: 'Select' },
-  [Mode.DRAW_POINT]: { label: 'Point' },
-  [Mode.DRAW_LINE]: { label: 'Line' },
-  [Mode.DRAW_RECTANGLE]: { label: 'Rectangle' },
-  [Mode.DRAW_POLYGON]: { label: 'Polygon' },
-  [Mode.DRAW_CIRCLE]: { label: 'Circle' },
+  [Mode.NONE]: { label: 'Chọn' },
+  [Mode.DRAW_POINT]: { label: 'Điểm' },
+  [Mode.DRAW_LINE]: { label: 'Đường' },
+  [Mode.DRAW_RECTANGLE]: { label: 'Hình chữ nhật' },
+  [Mode.DRAW_POLYGON]: { label: 'Đa giác' },
+  [Mode.DRAW_CIRCLE]: { label: 'Hình tròn' },
   [Mode.LASSO]: { label: 'Lasso' }
 };
 

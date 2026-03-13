@@ -1,6 +1,7 @@
 import { MapContext } from 'app/context/map_context';
 import { useImportFile, useImportString } from 'app/hooks/use_import';
 import { DEFAULT_IMPORT_OPTIONS, detectType } from 'app/lib/convert';
+import { t } from 'app/lib/locale';
 import { useSetAtom } from 'jotai';
 import { useCallback, useContext, useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
@@ -171,7 +172,7 @@ export function UrlAPI() {
         }
       } catch (e) {
         toast.error(
-          e instanceof Error ? e.message : 'Failed to load data from URL'
+          e instanceof Error ? e.message : t('Failed to load data from URL')
         );
       }
     })();

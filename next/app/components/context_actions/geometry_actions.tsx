@@ -47,6 +47,7 @@ import { useCallback } from 'react';
 import toast from 'react-hot-toast';
 import { dialogAtom } from 'state/dialog_state';
 import { DialogHelpers } from 'state/dialog_helpers';
+import { t } from 'app/lib/locale';
 import { dataAtom, selectionAtom } from 'state/jotai';
 import type { Geometry, IFeature, IWrappedFeature, Polygon } from 'types';
 import { ActionItem } from './action_item';
@@ -62,7 +63,7 @@ export function useActions(
   const zoomTo = useZoomTo();
 
   const bufferFeaturesAction = {
-    label: 'Buffer',
+    label: t('Buffer'),
     applicable: true,
     icon: <AllSidesIcon />,
     onSelect: function doBufferFeatures() {
@@ -95,7 +96,7 @@ export function useActions(
   );
 
   const addCentroidAction = {
-    label: 'Create centroids',
+    label: t('Create centroids'),
     applicable: supportsCentroids,
     icon: <DotIcon />,
     onSelect: onCentroid
@@ -116,7 +117,7 @@ export function useActions(
   );
 
   const addLabelPointAction = {
-    label: 'Create label points',
+    label: t('Create label points'),
     applicable: supportsCentroids,
     icon: <TextIcon />,
     onSelect: onLabelPoint
@@ -141,7 +142,7 @@ export function useActions(
   );
 
   const drawArcAction = {
-    label: 'Draw great arc',
+    label: t('Draw great arc'),
     applicable:
       selectedFeatures.length === 2 &&
       selectedFeatures.every((feature) => feature.geometry?.type === 'Point'),
@@ -162,7 +163,7 @@ export function useActions(
   );
 
   const duplicateFeaturesAction = {
-    label: 'Duplicate features',
+    label: t('Duplicate features'),
     applicable: true,
     icon: <CopyIcon />,
     onSelect: onDuplicate
@@ -181,7 +182,7 @@ export function useActions(
   );
 
   const deleteFeaturesAction = {
-    label: 'Delete features',
+    label: t('Delete features'),
     variant: 'destructive' as B3Variant,
     applicable: true,
     icon: <TrashIcon />,
@@ -191,7 +192,7 @@ export function useActions(
   const zoomToAction = {
     icon: <Crosshair1Icon />,
     applicable: true,
-    label: 'Zoom to',
+    label: t('Zoom to'),
     onSelect: function doAddInnerRing() {
       return Promise.resolve(zoomTo(selectedWrappedFeatures));
     }
@@ -200,7 +201,7 @@ export function useActions(
   const innerRingAction = {
     icon: <MaskOnIcon />,
     applicable: canInnerRingResult === CanInnerRingResult.Yes,
-    label: 'Add inner ring to polygon',
+    label: t('Add inner ring to polygon'),
     onSelect: async function doAddInnerRing() {
       return await addInnerRing(
         selectedFeatures[0] as IFeature<Polygon>,
@@ -239,11 +240,13 @@ export function useActions(
     label:
       selectedFeatures.length === 1
         ? selectedFeatures[0]?.geometry?.type === 'GeometryCollection'
-          ? 'Split GeometryCollection'
-          : `Divide into ${MULTI_TO_SINGULAR[
-              selectedFeatures[0]?.geometry?.type || 'LineString'
-            ]!}s`
-        : `Divide features`,
+          ? t('Split GeometryCollection')
+          : t(
+              `Divide into ${MULTI_TO_SINGULAR[
+                selectedFeatures[0]?.geometry?.type || 'LineString'
+              ]!}s`
+            )
+        : t('Divide features'),
     onSelect: async function doDivide() {
       const { putFeatures, deleteFeatures } = divideFeatures(
         selectedWrappedFeatures
@@ -289,12 +292,12 @@ export function GeometryActions({
       ) : (
         <DD.Root>
           <Tooltip.Root>
-            <ToolbarTrigger aria-label="Operations">
+            <ToolbarTrigger aria-label={t('Operations')}>
               <MixIcon />
             </ToolbarTrigger>
             <TContent side="bottom">
               <StyledTooltipArrow />
-              <div className="whitespace-nowrap">Geometry operations</div>
+              <div className="whitespace-nowrap">{t('Geometry operations')}</div>
             </TContent>
           </Tooltip.Root>
           <DDContent align="start">

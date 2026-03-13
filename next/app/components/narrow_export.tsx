@@ -1,4 +1,5 @@
 import type { Root } from '@tmcw/togeojson';
+import { t } from 'app/lib/locale';
 import { pluralize } from 'app/lib/utils';
 import { ErrorMessage, Field } from 'formik';
 import type { FeatureMap } from 'types';
@@ -18,19 +19,19 @@ export function NarrowExport({
     <>
       <label className="block pt-2 space-y-2">
         <div className="text-sm text-gray-700 dark:text-gray-300 flex items-center justify-between">
-          Choose features
+          {t('Choose features')}
         </div>
         <Field
           as="select"
           name="folderId"
-          aria-label="File format"
+          aria-label={t('File format')}
           className={`${styledSelect({ size: 'md' })}w-full`}
         >
           {folderSummary.map((folder, i) => {
             return (
               <option key={i} value={folder.meta.id as string}>
                 {folder.meta.name as string} (
-                {pluralize('feature', folder.meta.count as number)})
+                {pluralize(t('feature'), folder.meta.count as number, true, t('features'))})
               </option>
             );
           })}

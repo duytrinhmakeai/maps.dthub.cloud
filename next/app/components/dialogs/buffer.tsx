@@ -1,5 +1,6 @@
 import { AllSidesIcon } from '@radix-ui/react-icons';
 import { DialogHeader } from 'app/components/dialog';
+import { t } from 'app/lib/locale';
 import SimpleDialogActions from 'app/components/dialogs/simple_dialog_actions';
 import {
   StyledField,
@@ -29,7 +30,7 @@ export default function BufferDialog({
 
   return (
     <>
-      <DialogHeader title="Buffer" titleIcon={AllSidesIcon} />
+      <DialogHeader title={t('Buffer')} titleIcon={AllSidesIcon} />
       <Formik<BufferOptions>
         initialValues={{
           quadrantSegments: 8,
@@ -65,14 +66,14 @@ export default function BufferDialog({
           <div className="grid grid-cols-3 gap-x-2">
             <label className="block">
               <div>
-                <StyledLabelSpan>Radius</StyledLabelSpan>
+                <StyledLabelSpan>{t('Radius')}</StyledLabelSpan>
               </div>
               <StyledField name="radius" className="w-full" type="number" />
             </label>
 
             <label className="block">
               <div>
-                <StyledLabelSpan>Units</StyledLabelSpan>
+                <StyledLabelSpan>{t('Units')}</StyledLabelSpan>
               </div>
               <Field
                 as="select"
@@ -84,7 +85,7 @@ export default function BufferDialog({
             </label>
             <label className="block">
               <div>
-                <StyledLabelSpan>Segments (detail)</StyledLabelSpan>
+                <StyledLabelSpan>{t('Segments (detail)')}</StyledLabelSpan>
               </div>
               <StyledField
                 name="quadrantSegments"
@@ -94,13 +95,13 @@ export default function BufferDialog({
             </label>
           </div>
           <TextWell>
-            Higher detail adds more vertices to the rounded edges of buffered
-            shapes, at the cost of larger files.
+            Chi tiết cao hơn sẽ thêm nhiều đỉnh vào các cạnh bo tròn của hình
+            buffer, nhưng file sẽ lớn hơn.
           </TextWell>
           <div className="flex flex-col sm:flex-row-reverse space-y-2 sm:space-y-0 sm:gap-x-3">
             <SimpleDialogActions
               variant="xs"
-              action="Buffer"
+              action={t('Buffer')}
               onClose={onClose}
             />
           </div>

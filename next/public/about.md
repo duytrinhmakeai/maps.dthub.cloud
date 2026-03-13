@@ -1,111 +1,110 @@
-**geojson.io** is a helpful open-source tool for creating, and editing spatial data. With geojson.io, you can quickly create new datasets, edit existing ones, and export your work for use in other applications.
+**DTHUB GEOJSON** là công cụ hữu ích để tạo và chỉnh sửa dữ liệu không gian. Với DTHUB GEOJSON, bạn có thể nhanh chóng tạo tập dữ liệu mới, chỉnh sửa dữ liệu hiện có và xuất công việc để sử dụng trong các ứng dụng khác.
 
-The [GeoJSON](https://geojson.org/) format provides a simple, widely-used way to represent geographic features and their properties using JSON.
+Hỗ trợ định dạng [GeoJSON](https://geojson.org/) cung cấp cách đơn giản, được sử dụng rộng rãi để biểu diễn các đối tượng địa lý và thuộc tính của chúng bằng JSON.
 
-## Importing Data
+## Nhập dữ liệu
 
-You can start working with data in several ways:
+Bạn có thể bắt đầu làm việc với dữ liệu theo nhiều cách:
 
-- **Import button:** Click the **Import button** to select and upload a data file.
-- **Drag & Drop:** Drag a data file directly onto the map.
-- **Paste GeoJSON:** Paste GeoJSON text directly into the **JSON panel**.
+- **Nút Nhập:** Nhấp nút **Nhập** để chọn và tải lên tệp dữ liệu.
+- **Kéo & Thả:** Kéo tệp dữ liệu trực tiếp lên bản đồ.
+- **Dán GeoJSON:** Dán văn bản GeoJSON trực tiếp vào **bảng JSON**.
 
-When importing GeoJSON, you can import a `Geometry`, `Feature`, or `FeatureCollection`.
+Khi nhập GeoJSON, bạn có thể nhập `Geometry`, `Feature` hoặc `FeatureCollection`.
 
-You don't have to import data to get started—just use the drawing tools to create new features from scratch!
+Bạn không cần nhập dữ liệu để bắt đầu—chỉ cần dùng công cụ vẽ để tạo đối tượng mới từ đầu!
 
-## Working with Features
+## Làm việc với đối tượng
 
-Features in your dataset are listed in the left sidebar. You can:
+Các đối tượng trong tập dữ liệu được liệt kê ở thanh bên trái. Bạn có thể:
 
-- Drag and drop features to reorder them.
-- Double-click a feature to zoom the map to its location.
-- Right-click a feature for additional options.
-- Toggle a feature's visibility using the eye icon.
-- Use the label menu to choose a property to use as a label to help identify features.
+- Kéo và thả đối tượng để sắp xếp lại.
+- Nhấp đúp vào đối tượng để phóng to bản đồ đến vị trí của nó.
+- Nhấp chuột phải vào đối tượng để xem thêm tùy chọn.
+- Bật/tắt hiển thị đối tượng bằng biểu tượng mắt.
+- Dùng menu nhãn để chọn thuộc tính dùng làm nhãn để nhận diện đối tượng.
 
-Use the drawing tools to add a new feature. You can add points, lines, polygons, rectangles, and circles (Circles are represented as polygons with 64 vertices since GeoJSON does not support true circles).
+Dùng công cụ vẽ để thêm đối tượng mới. Bạn có thể thêm điểm, đường, đa giác, hình chữ nhật và hình tròn (Hình tròn được biểu diễn dưới dạng đa giác 64 đỉnh vì GeoJSON không hỗ trợ hình tròn thật).
 
-When one or more features are selected, an additional set of tools will appear, including geometry operations, duplication, and more. You can select multiple features by holding <kbd>Shift</kbd> and clicking features in the left sidebar or map.
+Khi một hoặc nhiều đối tượng được chọn, một bộ công cụ bổ sung sẽ xuất hiện, bao gồm thao tác hình học, nhân bản và nhiều hơn nữa. Bạn có thể chọn nhiều đối tượng bằng cách giữ <kbd>Shift</kbd> và nhấp vào đối tượng trong thanh bên trái hoặc trên bản đồ.
 
-### Editing Geometries
+### Chỉnh sửa hình học
 
-Select a feature to edit its geometry.
+Chọn đối tượng để chỉnh sửa hình học của nó.
 
-- Drag vertices to reshape lines and polygons.
-- Drag the midpoint between vertices to add a new vertex.
-- <kbd>Delete</kbd> to delete a selected vertex.
-- <kbd>Option</kbd> + drag a vertex to snap to nearby features.
-- Hold <kbd>Space</kbd> and drag to move a feature.
-- <kbd>CMD</kbd> + <kbd>Option</kbd> + drag to rotate a feature.
+- Kéo các đỉnh để thay đổi hình dạng đường và đa giác.
+- Kéo điểm giữa hai đỉnh để thêm đỉnh mới.
+- <kbd>Delete</kbd> để xóa đỉnh được chọn.
+- <kbd>Option</kbd> + kéo đỉnh để bắt dính vào đối tượng gần đó.
+- Giữ <kbd>Space</kbd> và kéo để di chuyển đối tượng.
+- <kbd>CMD</kbd> + <kbd>Option</kbd> + kéo để xoay đối tượng.
 
-### Editing Properties
+### Chỉnh sửa thuộc tính
 
-When one ore more features are selected, the **Feature Editor** panel will appear with a table for editing properties. You can select more than one feature to make bulk property updates.
+Khi một hoặc nhiều đối tượng được chọn, bảng **Chỉnh sửa đối tượng** sẽ xuất hiện với bảng chỉnh sửa thuộc tính. Bạn có thể chọn nhiều đối tượng để cập nhật thuộc tính hàng loạt.
 
-You may also edit properties in the **Table Panel**, where you can browse all features.
+Bạn cũng có thể chỉnh sửa thuộc tính trong **Bảng**, nơi bạn có thể duyệt tất cả đối tượng.
 
-## Exporting data
+## Xuất dữ liệu
 
-Use the **export button** to save your data, or copy GeoJSON from the **JSON panel**.
+Dùng **nút xuất** để lưu dữ liệu, hoặc sao chép GeoJSON từ **bảng JSON**.
 
-In addition to exporting GeoJSON, you can choose other file formats such as KML, CSV, or Shapefile.
+Ngoài xuất GeoJSON, bạn có thể chọn các định dạng tệp khác như KML, CSV hoặc Shapefile.
 
-When export GeoJSON, geojson.io always exports a FeatureCollection.
+Khi xuất GeoJSON, DTHUB GEOJSON luôn xuất FeatureCollection.
 
-## Keyboard Shortcuts
+## Phím tắt
 
 <table>
   <thead>
     <tr>
-      <th>Shortcut</th>
-      <th>Action</th>
+      <th>Phím tắt</th>
+      <th>Thao tác</th>
     </tr>
   </thead>
   <tbody>
-    <tr><td><kbd>1</kbd></td><td>Select</td></tr>
-    <tr><td><kbd>2</kbd></td><td>Draw point</td></tr>
-    <tr><td><kbd>3</kbd></td><td>Draw line</td></tr>
-    <tr><td><kbd>4</kbd></td><td>Draw polygon</td></tr>
-    <tr><td><kbd>5</kbd></td><td>Draw rectangle</td></tr>
-    <tr><td><kbd>Esc</kbd></td><td>Exit drawing / clear selection</td></tr>
-    <tr><td><kbd>]</kbd></td><td>Next panel</td></tr>
-    <tr><td><kbd>[</kbd></td><td>Previous panel</td></tr>
-    <tr><td><kbd>⌘+k</kbd></td><td>Search</td></tr>
-    <tr><td><kbd>⌘+o</kbd></td><td>Open</td></tr>
-    <tr><td><kbd>⌘+s</kbd></td><td>Save</td></tr>
-    <tr><td><kbd>⌘+a</kbd></td><td>Select all</td></tr>
-    <tr><td><kbd>⌘+z</kbd></td><td>Undo</td></tr>
-    <tr><td><kbd>⌘+y</kbd></td><td>Redo</td></tr>
+    <tr><td><kbd>1</kbd></td><td>Chọn</td></tr>
+    <tr><td><kbd>2</kbd></td><td>Vẽ điểm</td></tr>
+    <tr><td><kbd>3</kbd></td><td>Vẽ đường</td></tr>
+    <tr><td><kbd>4</kbd></td><td>Vẽ đa giác</td></tr>
+    <tr><td><kbd>5</kbd></td><td>Vẽ hình chữ nhật</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Thoát vẽ / xóa chọn</td></tr>
+    <tr><td><kbd>]</kbd></td><td>Bảng tiếp theo</td></tr>
+    <tr><td><kbd>[</kbd></td><td>Bảng trước</td></tr>
+    <tr><td><kbd>⌘+k</kbd></td><td>Tìm kiếm</td></tr>
+    <tr><td><kbd>⌘+o</kbd></td><td>Mở</td></tr>
+    <tr><td><kbd>⌘+s</kbd></td><td>Lưu</td></tr>
+    <tr><td><kbd>⌘+a</kbd></td><td>Chọn tất cả</td></tr>
+    <tr><td><kbd>⌘+z</kbd></td><td>Hoàn tác</td></tr>
+    <tr><td><kbd>⌘+y</kbd></td><td>Làm lại</td></tr>
   </tbody>
 </table>
 
-## Mouse Controls
+## Điều khiển chuột
 
-- **Click** to select a feature.
-- Hold down <kbd>Shift</kbd> while drawing lines or polygons to draw with right angles.
-- **Shift-click** to select additional features.
-- **Shift-click** and drag to select features using the rectangular lasso tool.
-- **Right-click** on a feature to transform, delete, or inspect it.
-- Hold down <kbd>Space</kbd> and drag to move features.
-- When a feature is already selected, **Shift-click** and **Shift-click-drag** will select vertexes from that feature.
+- **Nhấp** để chọn đối tượng.
+- Giữ <kbd>Shift</kbd> khi vẽ đường hoặc đa giác để vẽ góc vuông.
+- **Shift-nhấp** để chọn thêm đối tượng.
+- **Shift-nhấp** và kéo để chọn đối tượng bằng công cụ lasso hình chữ nhật.
+- **Nhấp chuột phải** vào đối tượng để biến đổi, xóa hoặc xem chi tiết.
+- Giữ <kbd>Space</kbd> và kéo để di chuyển đối tượng.
+- Khi đối tượng đã được chọn, **Shift-nhấp** và **Shift-nhấp-kéo** sẽ chọn các đỉnh từ đối tượng đó.
 
-## URL Parameters
+## Tham số URL
 
-You can load data into geojson.io using URL parameters.
+Bạn có thể tải dữ liệu vào DTHUB GEOJSON bằng tham số URL.
 
-| Parameter                                                              | Example                                                                                                                                                                                                                                                                                                                                                                                         |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `data`<br/> Load data from a URL or data URI (GeoJSON, KML, CSV, etc.) | `?data=https://example.com/file.geojson`<br>`?data=data:application/json,%7B...%7D`<br/> [URL Example](?data=https%3A%2F%2Fraw.githubusercontent.com%2Fcodeforgermany%2Fclick_that_hood%2Fmain%2Fpublic%2Fdata%2Fcalifornia-counties.geojson) <br/> [Data URI Example](?data=data:application/json,%7B%22type%22%3A%22LineString%22%2C%22coordinates%22%3A%5B%5B0%2C0%5D%2C%5B10%2C10%5D%5D%7D) |
-| `id` <br/> Load data from a GitHub path or Gist resource               | `?id=github:username/repo/branch/path/to/file.geojson`<br>`?id=gist:username/gistid` <br/> [Github Example](?id=github:benbalter/dc-wifi-social/blob/master/bars.geojson) <br/> [Gist Example](?id=gist:tmcw/e9a29ad54dbaa83dee08)                                                                                                                                                              |
+| Tham số | Ví dụ |
+| ------- | ------ |
+| `data` - Tải dữ liệu từ URL hoặc data URI (GeoJSON, KML, CSV, v.v.) | `?data=https://example.com/file.geojson` |
+| `id` - Tải dữ liệu từ đường dẫn GitHub hoặc Gist | `?id=github:username/repo/branch/path/to/file.geojson` |
 
 ## SimpleStyle
 
-**geojson.io** supports [simplestyle spec](https://github.com/mapbox/simplestyle-spec) for linestrings and polygons, allowing you to style the geometries shown on the map by adding specific properties (for example, `fill` or `stroke` to set fill and outline colors) to your GeoJSON features.
+**DTHUB GEOJSON** hỗ trợ [simplestyle spec](https://github.com/mapbox/simplestyle-spec) cho linestring và polygon, cho phép bạn tạo kiểu hình học hiển thị trên bản đồ bằng cách thêm thuộc tính cụ thể (ví dụ `fill` hoặc `stroke` để đặt màu tô và viền) vào đối tượng GeoJSON.
 
-## More Information
+## Thông tin thêm
 
-- [GeoJSON specification](https://geojson.org/)
+- [Đặc tả GeoJSON](https://geojson.org/)
 - [Simplestyle spec](https://github.com/mapbox/simplestyle-spec/tree/master/1.1.0)
-- [Mapbox GeoJSON Guide](https://docs.mapbox.com/help/glossary/geojson/)
-- [geojson.io Github Repository](https://github.com/mapbox/geojson.io)
+- [Hướng dẫn GeoJSON](https://docs.mapbox.com/help/glossary/geojson/)

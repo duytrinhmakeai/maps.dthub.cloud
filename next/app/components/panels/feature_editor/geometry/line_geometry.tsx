@@ -1,4 +1,5 @@
 import measureLength from '@turf/length';
+import { t } from 'app/lib/locale';
 import { Input, StyledLabelSpan } from 'app/components/elements';
 import { UnitSelect } from 'app/components/unit_select';
 import { useUpdateMaybeUser } from 'app/hooks/update_user';
@@ -22,7 +23,7 @@ export function LineGeometry({
     }
   );
 
-  return <LengthDisplay label="Length in" length={length} />;
+  return <LengthDisplay label={t('Length in')} length={length} />;
 }
 
 export function LineGeometryMulti({
@@ -55,7 +56,7 @@ export function LineGeometryMulti({
 
   if (length === 0) return null;
 
-  return <LengthDisplay label="Total length in" length={length} />;
+  return <LengthDisplay label={t('Total length in')} length={length} />;
 }
 
 function LengthDisplay({ length, label }: { length: number; label: string }) {
@@ -67,7 +68,7 @@ function LengthDisplay({ length, label }: { length: number; label: string }) {
         <Input
           type="text"
           readOnly
-          aria-label="Length"
+          aria-label={t('Length')}
           value={length.toFixed(3)}
         />
         <UnitSelect

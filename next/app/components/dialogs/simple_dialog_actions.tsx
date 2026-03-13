@@ -52,7 +52,7 @@ export default function SimpleDialogActions({
       ) : null}
       {onClose ? (
         <Button type="button" onClick={onClose}>
-          Cancel
+          Hủy
         </Button>
       ) : null}
       <SymbolIcon

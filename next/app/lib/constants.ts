@@ -76,78 +76,78 @@ const areaFactors = {
 export const GROUPED_UNIT_OPTIONS = {
   length: [
     {
-      name: 'Metric',
+      name: 'Hệ mét',
       items: [
         {
           key: 'millimeters',
-          name: 'millimeters',
+          name: 'milimét',
           value: lengthFactors.millimeters
         },
         {
           key: 'centimeters',
-          name: 'centimeters',
+          name: 'centimét',
           value: lengthFactors.centimeters
         },
-        { key: 'meters', name: 'meters', value: lengthFactors.meters },
+        { key: 'meters', name: 'mét', value: lengthFactors.meters },
         {
           key: 'kilometers',
-          name: 'kilometers',
+          name: 'kilômét',
           value: lengthFactors.kilometers
         }
       ]
     },
     {
-      name: 'Imperial',
+      name: 'Hệ Anh',
       items: [
         { key: 'feet', name: 'feet', value: lengthFactors.feet },
-        { key: 'inches', name: 'inches', value: lengthFactors.inches },
-        { key: 'miles', name: 'miles', value: lengthFactors.miles }
+        { key: 'inches', name: 'inch', value: lengthFactors.inches },
+        { key: 'miles', name: 'dặm', value: lengthFactors.miles }
       ]
     },
     {
-      name: 'Other',
+      name: 'Khác',
       items: [
         {
           key: 'nauticalmiles',
-          name: 'nautical miles',
+          name: 'hải lý',
           value: lengthFactors.nauticalmiles
         },
-        { key: 'degrees', name: 'degrees', value: lengthFactors.degrees },
-        { key: 'radians', name: 'radians', value: lengthFactors.radians }
+        { key: 'degrees', name: 'độ', value: lengthFactors.degrees },
+        { key: 'radians', name: 'radian', value: lengthFactors.radians }
       ]
     }
   ],
   area: [
     {
-      name: 'Metric',
+      name: 'Hệ mét',
       items: [
         {
           key: 'millimeters',
-          name: 'millimeters',
+          name: 'milimét',
           value: areaFactors.millimeters
         },
         {
           key: 'centimeters',
-          name: 'centimeters',
+          name: 'centimét',
           value: areaFactors.centimeters
         },
-        { key: 'meters', name: 'meters', value: areaFactors.meters },
-        { key: 'hectares', name: 'hectares', value: areaFactors.hectares },
+        { key: 'meters', name: 'mét', value: areaFactors.meters },
+        { key: 'hectares', name: 'héc-ta', value: areaFactors.hectares },
         {
           key: 'kilometers',
-          name: 'kilometers',
+          name: 'kilômét',
           value: areaFactors.kilometers
         }
       ]
     },
     {
-      name: 'Imperial',
+      name: 'Hệ Anh',
       items: [
         { key: 'feet', name: 'feet', value: areaFactors.feet },
-        { key: 'inches', name: 'inches', value: areaFactors.inches },
-        { key: 'yards', name: 'yards', value: areaFactors.yards },
-        { key: 'acres', name: 'acres', value: areaFactors.acres },
-        { key: 'miles', name: 'miles', value: areaFactors.miles }
+        { key: 'inches', name: 'inch', value: areaFactors.inches },
+        { key: 'yards', name: 'yard', value: areaFactors.yards },
+        { key: 'acres', name: 'mẫu Anh', value: areaFactors.acres },
+        { key: 'miles', name: 'dặm', value: areaFactors.miles }
       ]
     }
   ]
@@ -191,6 +191,10 @@ export const DEFAULT_MAP_BOUNDS = [
   [-180, -90],
   [180, 90]
 ] as const;
+
+/** Vùng bản đồ mặc định: Đà Nẵng, zoom 14 */
+export const DEFAULT_MAP_CENTER: [number, number] = [108.2258899, 16.0975464];
+export const DEFAULT_MAP_ZOOM = 14;
 
 const multiGeometryTypes: GeoJSONTypeList = [
   'MultiPoint',

@@ -78,6 +78,6 @@ export default memo(function Drop() {
   }, [setDialogState]);
 
   return dragging ? (
-    <StyledDropOverlay>Drop files to add to the map</StyledDropOverlay>
+    <StyledDropOverlay>Thả tệp vào để thêm lên bản đồ</StyledDropOverlay>
   ) : null;
 });

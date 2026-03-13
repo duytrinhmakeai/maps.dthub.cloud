@@ -1,5 +1,6 @@
 import { Pencil1Icon } from '@radix-ui/react-icons';
 import { DialogHeader } from 'app/components/dialog';
+import { t } from 'app/lib/locale';
 import SimpleDialogActions from 'app/components/dialogs/simple_dialog_actions';
 import { styledSelect } from 'app/components/elements';
 import { castExplicit, ExplicitCast } from 'app/lib/cast';
@@ -66,7 +67,7 @@ export function CastPropertyDialog({
 
   return (
     <>
-      <DialogHeader title="Cast property" titleIcon={Pencil1Icon} />
+      <DialogHeader title={t('Cast property')} titleIcon={Pencil1Icon} />
       <Formik
         onSubmit={onSubmit}
         initialValues={{

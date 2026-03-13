@@ -5,7 +5,8 @@ import {
   CURSOR_DEFAULT,
   DECK_LASSO_ID,
   DECK_SYNTHETIC_ID,
-  DEFAULT_MAP_BOUNDS,
+  DEFAULT_MAP_CENTER,
+  DEFAULT_MAP_ZOOM,
   emptySelection,
   LASSO_DARK_YELLOW,
   LASSO_YELLOW,
@@ -117,6 +118,7 @@ export default class PMap {
   lastLayer: IStyleConfig | null;
   lastPreviewProperty: PreviewProperty;
   lastStyleOptions: StyleOptions | null;
+  lastStyleHasImports = false;
   overlay: MapboxOverlay;
 
   constructor({
@@ -140,7 +142,8 @@ export default class PMap {
   }) {
     this.idMap = idMap;
     const positionOptions = {
-      bounds: DEFAULT_MAP_BOUNDS as mapboxgl.LngLatBoundsLike
+      center: DEFAULT_MAP_CENTER,
+      zoom: DEFAULT_MAP_ZOOM
     };
 
     const map = new mapboxgl.Map({
@@ -248,9 +251,42 @@ export default class PMap {
   };
 
   onMapStyleLoad = (event: mapboxgl.MapEvent) => {
+    const map = event.target as mapboxgl.Map;
     // disable terrain. If enabled in the style (as in Mapbox Standard style), it causes an alignment bug in the deck.gl overlay
-    (event.target as mapboxgl.Map).setTerrain(null);
+    map.setTerrain(null);
+    // Apply 3D buildings config when style has imports (Mapbox Standard)
+    if (
+      this.lastStyleHasImports &&
+      this.lastStyleOptions?.show3dObjects !== undefined &&
+      typeof map.setConfigProperty === 'function'
+    ) {
+      try {
+        map.setConfigProperty(
+          'basemap',
+          'show3dObjects',
+          this.lastStyleOptions.show3dObjects
+        );
+      } catch (_e) {
+        // Ignore if style doesn't support config
+      }
+    }
+    this.update3DInteraction(map);
   };
+
+  /** Enable/disable pitch & rotate when 3D Buildings is on (keep zoom enabled) */
+  private update3DInteraction(map: mapboxgl.Map) {
+    const enable3D =
+      this.lastStyleHasImports && this.lastStyleOptions?.show3dObjects === true;
+    if (enable3D) {
+      map.dragRotate.enable();
+      map.touchZoomRotate.enableRotation();
+      map.touchPitch.enable();
+    } else {
+      map.dragRotate.disable();
+      map.touchZoomRotate.disableRotation();
+      map.touchPitch.disable();
+    }
+  }
 
   onMapDoubleClick = (e: mapboxgl.MapMouseEvent) => {
     this.handlers.current.onDoubleClick(e);
@@ -433,6 +469,8 @@ export default class PMap {
       styleOptions
     });
 
+    this.lastStyleHasImports = !!(style.imports && Array.isArray(style.imports));
+
     // If only styleOptions changed and style has imports, update config properties instead of reloading style
     if (
       onlyStyleOptionsChanged &&
@@ -452,6 +490,14 @@ export default class PMap {
           styleOptions.labelVisibility
         );
       }
+      if (styleOptions.show3dObjects !== undefined) {
+        this.map.setConfigProperty(
+          'basemap',
+          'show3dObjects',
+          styleOptions.show3dObjects
+        );
+      }
+      this.update3DInteraction(this.map);
       return;
     }
 

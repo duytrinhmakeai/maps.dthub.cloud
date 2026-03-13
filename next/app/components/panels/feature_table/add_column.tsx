@@ -1,4 +1,5 @@
 import { PlusIcon } from '@radix-ui/react-icons';
+import { t } from 'app/lib/locale';
 import {
   Button,
   PopoverTitleAndClose,
@@ -20,12 +21,12 @@ export default function AddColumn({
   const [open, setOpen] = useState<boolean>(false);
   return (
     <P.Root open={open} onOpenChange={(open) => setOpen(open)}>
-      <P.Trigger title="Add column" {...props}>
+      <P.Trigger title={t('Add column')} {...props}>
         <PlusIcon />
       </P.Trigger>
       <StyledPopoverContent>
         <StyledPopoverArrow />
-        <PopoverTitleAndClose title="Add column" />
+        <PopoverTitleAndClose title={t('Add column')} />
         <Formik
           initialValues={{ name: '' }}
           onSubmit={(values, actions) => {
@@ -48,7 +49,7 @@ export default function AddColumn({
                 }
               }}
             />
-            <Button size="xs">Add</Button>
+            <Button size="xs">{t('Add')}</Button>
           </Form>
         </Formik>
       </StyledPopoverContent>

@@ -9,6 +9,7 @@ import { Form, Formik } from 'formik';
 import toast from 'react-hot-toast';
 import type { IWrappedFeature } from 'types';
 import * as E from 'app/components/elements';
+import { t } from 'app/lib/locale';
 
 export function FeatureEditorId({
   wrappedFeature
@@ -26,7 +27,7 @@ export function FeatureEditorId({
           gridTemplateColumns: 'min-content 1fr'
         }}
       >
-        <StyledLabelSpan size="xs">User</StyledLabelSpan>
+        <StyledLabelSpan size="xs">{t('User')}</StyledLabelSpan>
         <div className="flex items-stretch">
           <Formik
             enableReinitialize
@@ -55,7 +56,7 @@ export function FeatureEditorId({
                 ]
               });
               actions.resetForm();
-              toast.success('Updated feature ID');
+              toast.success(t('Updated feature ID'));
             }}
           >
             <Form className="flex-auto flex items-center gap-x-2">
@@ -65,28 +66,28 @@ export function FeatureEditorId({
                 variant="code"
                 type="text"
                 _size="xs"
-                aria-label="ID"
+                aria-label={t('ID')}
               />
               <Button type="submit" size="xs">
-                Update
+                {t('Update')}
               </Button>
             </Form>
           </Formik>
         </div>
-        <StyledLabelSpan size="xs">System</StyledLabelSpan>
+        <StyledLabelSpan size="xs">{t('System')}</StyledLabelSpan>
         <input
           type="text"
           className={inputClass({ _size: 'xs', variant: 'code' })}
           value={wrappedFeature.id}
           readOnly
-          aria-label="System ID"
+          aria-label={t('System ID')}
         />
       </div>
       <div className="pt-2">
         <E.TextWell>
-          System ID is assigned by the application, cannot be changed, and is
-          not exported. User ID is the Feature's top-level <code>id</code>{' '}
-          property and will remain in place when exporting data.
+          System ID do ứng dụng gán, không thể thay đổi và không được xuất ra.
+          User ID là thuộc tính <code>id</code> ở cấp Feature và sẽ được giữ
+          nguyên khi xuất dữ liệu.
         </E.TextWell>
       </div>
     </div>

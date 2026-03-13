@@ -28,14 +28,14 @@ function App() {
       <StrictMode>
         <QueryClientProvider client={queryClient}>
           <T.Provider>
-            <Router base="/next">
+            <Router base="/">
               <Switch>
                 <Route path="/">
                   <Provider store={store}>
                     <PersistenceContext.Provider
                       value={new MemPersistence(idMap.current, store)}
                     >
-                      <title>geojson.io | Powered by Mapbox</title>
+                      <title>DTHUB GEOJSON | Hỗ trợ bởi Mapbox</title>
                       <GeojsonIO />
                     </PersistenceContext.Provider>
                   </Provider>

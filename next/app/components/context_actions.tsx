@@ -4,7 +4,7 @@ import {
   RulerHorizontalIcon
 } from '@radix-ui/react-icons';
 import * as E from 'app/components/elements';
-import { pluralize } from 'app/lib/utils';
+import { t } from 'app/lib/locale';
 import { useAtomValue } from 'jotai';
 import { DropdownMenu as DD, Popover as P, Tooltip as T } from 'radix-ui';
 import type React from 'react';
@@ -46,17 +46,17 @@ export default function ContextActions() {
   return (
     <div className="flex items-center">
       <div className="h-12 self-stretch flex items-center text-xs pr-2 text-gray-700 dark:text-white">
-        {pluralize('feature', selectedWrappedFeatures.length)} selected
+        {selectedWrappedFeatures.length} {t('feature')} {t('selected')}
       </div>
       {selectedWrappedFeatures.length > 1 ? (
         <DD.Root>
           <T.Root>
-            <ToolbarTrigger aria-label="Operations">
+            <ToolbarTrigger aria-label={t('Operations')}>
               <ShapeUnite16 />
             </ToolbarTrigger>
             <E.TContent>
               <E.StyledTooltipArrow />
-              <div className="whitespace-nowrap">Union features</div>
+              <div className="whitespace-nowrap">{t('Union features')}</div>
             </E.TContent>
           </T.Root>
           <E.DDContent align="start">
@@ -79,7 +79,7 @@ export default function ContextActions() {
                   group bn
                   flex items-stretch justify-center focus:outline-none"
             >
-              <P.Trigger asChild aria-label="Measurements">
+              <P.Trigger asChild aria-label={t('Measurements')}>
                 <E.Button variant="quiet">
                   <RulerHorizontalIcon />
                 </E.Button>
@@ -88,12 +88,12 @@ export default function ContextActions() {
           </T.Trigger>
           <E.TContent side="bottom">
             <E.StyledTooltipArrow />
-            <div className="whitespace-nowrap">Geometry information</div>
+            <div className="whitespace-nowrap">{t('Geometry information')}</div>
           </E.TContent>
           <E.PopoverContent2 size="md">
             <div className="relative">
-              <P.Close
-                aria-label="Close"
+                <P.Close
+                aria-label={t('Close')}
                 className="absolute top-0 right-1 dark:text-white"
               >
                 <Cross1Icon />

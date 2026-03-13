@@ -1,4 +1,5 @@
 import { styledPropertyInput } from 'app/components/elements';
+import { t } from 'app/lib/locale';
 import useResettable from 'app/hooks/use_resettable';
 import type { CoordProps } from 'types';
 import type { OnChangeKey, Pair } from '../property_row';
@@ -26,7 +27,7 @@ export function PropertyRowKey({
       type="text"
       className={styledPropertyInput('left', value === undefined)}
       {...coordPropsAttr({ x, y })}
-      aria-label={`Key: ${key}`}
+      aria-label={`${t('Key')}: ${key}`}
       {...keyProps}
     />
   );
@@ -51,7 +52,7 @@ export function PropertyRowKeyReadonly({
       readOnly
       className={styledPropertyInput('left', value === undefined)}
       {...coordPropsAttr({ x, y })}
-      aria-label={`Key: ${key}`}
+      aria-label={`${t('Key')}: ${key}`}
       {...keyProps}
     />
   );
