@@ -1,13 +1,16 @@
 /**
- * Cesium 3D Globe - loaded from CDN when needed.
+ * Cesium 3D Globe - nạp lười (lazy) khi người dùng bật chế độ 3D.
  * Maps our basemap IDs to Cesium imagery providers.
  * Địa hình 3D (đồi núi) dùng Cesium World Terrain - cần token tại https://ion.cesium.com/tokens
+ *
+ * Cesium được self-host tại /cesium/<version>/ (nginx alias -> /home/cesium/).
+ * Trước đây nạp từ cdn.jsdelivr.net - phụ thuộc CDN ngoài, chế độ 3D chết nếu CDN không vào được.
  */
 
 import { env } from 'app/lib/env_client';
 
-const CESIUM_VERSION = '1.119';
-const CESIUM_CDN = `https://cdn.jsdelivr.net/npm/cesium@${CESIUM_VERSION}/Build/Cesium/`;
+const CESIUM_VERSION = '1.144';
+const CESIUM_BASE = `/cesium/${CESIUM_VERSION}/`;
 
 export type CesiumImageryId =
   | 'OSM'
@@ -51,15 +54,15 @@ export function loadCesium(): Promise<void> {
     if (_loading) return;
     _loading = true;
 
-    (window as any).CESIUM_BASE_URL = CESIUM_CDN;
+    (window as any).CESIUM_BASE_URL = CESIUM_BASE;
 
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = CESIUM_CDN + 'Widgets/widgets.css';
+    link.href = CESIUM_BASE + 'Widgets/widgets.css';
     document.head.appendChild(link);
 
     const script = document.createElement('script');
-    script.src = CESIUM_CDN + 'Cesium.js';
+    script.src = CESIUM_BASE + 'Cesium.js';
     script.onload = () => {
       _loaded = true;
       _loading = false;
@@ -69,7 +72,7 @@ export function loadCesium(): Promise<void> {
     script.onerror = () => {
       _loading = false;
       const cbs = _loadCallbacks.splice(0);
-      const err = new Error('Failed to load Cesium from CDN');
+      const err = new Error(`Failed to load Cesium from ${CESIUM_BASE}`);
       cbs.forEach((cb) => cb(err));
     };
     document.head.appendChild(script);
@@ -125,6 +128,15 @@ export interface CesiumViewerOptions {
   center: [number, number];
   zoom: number;
   geojson?: GeoJSON.FeatureCollection;
+  /** Explorer module: 3D Model API records (model3d/all) */
+  explorerModels?: Array<{
+    id?: string;
+    model_url?: string;
+    location?: { lat: number; lng: number };
+    elevation?: number;
+    bearing?: number;
+    scale?: number;
+  }>;
 }
 
 export type CesiumLightMode = 'day' | 'night';
@@ -224,9 +236,87 @@ export async function createCesiumViewer(
     }
   }
 
+  // Load Explorer 3D models (GLB) as Cesium.Model primitives.
+  // This uses the API described in `maps.dthub.cloud/api3dtile.md` (module 1: /model3d/all).
+  const loadedExplorerModels: any[] = [];
+  if (options.explorerModels && options.explorerModels.length > 0) {
+    const explorerBaseUrl = 'https://explorer.dthub.cloud';
+
+    // Load a limited number to keep interaction responsive.
+    const modelsToLoad = options.explorerModels.slice(0, 40);
+
+    for (const m of modelsToLoad) {
+      const lat = m?.location?.lat;
+      const lng = m?.location?.lng;
+      const modelUrlRaw = m?.model_url;
+      if (lat == null || lng == null || !modelUrlRaw) continue;
+
+      // In Explorer DB, `model_url` looks like:
+      //   TerriaMap/wwwroot/3dmodel_api/<uuid>.glb
+      // but the files are reachable at:
+      //   https://explorer.dthub.cloud/3dmodel_api/<uuid>.glb
+      const normalized = modelUrlRaw.replace(/^TerriaMap\/wwwroot\//, '').replace(/^\//, '');
+      const url = `${explorerBaseUrl}/${normalized}`;
+
+      const elevation = m.elevation ?? 0;
+      const bearingDeg = m.bearing ?? 0;
+      // Explorer model scale is often tuned for their own renderer; for Cesium visibility,
+      // we apply a multiplier and a minimum pixel size.
+      const scale = (m.scale ?? 1) * 10;
+
+      const position = Cesium.Cartesian3.fromDegrees(lng, lat, elevation);
+      const headingPitchRoll = new Cesium.HeadingPitchRoll(
+        Cesium.Math.toRadians(bearingDeg),
+        0,
+        0
+      );
+      const modelMatrix = Cesium.Transforms.headingPitchRollToFixedFrame(
+        position,
+        headingPitchRoll
+      );
+
+      // Fire-and-forget loading to avoid blocking the initial viewer render.
+      const maybeModel = Cesium.Model.fromGltf({
+        url,
+        modelMatrix,
+        scale,
+        asynchronous: true,
+        // Ensure small models are still rendered at far distances.
+        minimumPixelSize: 64
+      } as any);
+
+      const attach = (model: any) => {
+        try {
+          viewer.scene.primitives.add(model);
+          loadedExplorerModels.push(model);
+          viewer.scene.requestRender();
+        } catch (e) {
+          console.warn('Failed to attach explorer model to Cesium scene:', url, e);
+        }
+      };
+
+      if (maybeModel && typeof maybeModel.then === 'function') {
+        (maybeModel as Promise<any>)
+          .then((model) => attach(model))
+          .catch((err: any) => {
+            console.warn('Failed to load explorer glb model:', url, err);
+          });
+      } else {
+        attach(maybeModel);
+      }
+    }
+  }
+
   return {
     destroy() {
       if (dataSource) viewer.dataSources.remove(dataSource);
+      loadedExplorerModels.forEach((m) => {
+        try {
+          m?.destroy?.();
+        } catch (_e) {
+          // ignore
+        }
+      });
       viewer.destroy();
     },
     resize() {

@@ -11,6 +11,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FeatureCollection } from 'geojson';
 
 const CESIUM_CONTAINER_ID = 'cesium-globe-map';
+// Use our nginx proxy to avoid CORS on explorer API.
+const EXPLORER_API_BASE = '/explorer-api';
+const MAX_EXPLORER_MODELS_PER_VIEW = 40;
 
 export function CesiumMapComponent({
   map,
@@ -31,6 +34,60 @@ export function CesiumMapComponent({
   const viewerRef = useRef<CesiumViewerHandle | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const explorerModelsCacheRef = useRef<
+    Array<{
+      id?: string;
+      model_url?: string;
+      location?: { lat: number; lng: number };
+      elevation?: number;
+      bearing?: number;
+      scale?: number;
+    }> | null
+  >(null);
+
+  const explorerModelsPromiseRef = useRef<Promise<any[]> | null>(null);
+
+  const fetchExplorerModels = useCallback(async () => {
+    if (explorerModelsCacheRef.current) return explorerModelsCacheRef.current;
+    if (explorerModelsPromiseRef.current) return explorerModelsPromiseRef.current;
+
+    explorerModelsPromiseRef.current = (async () => {
+      const url = `${EXPLORER_API_BASE}/model3d/all`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Explorer API failed: ${res.status}`);
+      const json = await res.json();
+      const data = Array.isArray(json?.data) ? json.data : [];
+      explorerModelsCacheRef.current = data;
+      return data;
+    })();
+
+    return explorerModelsPromiseRef.current;
+  }, []);
+
+  const filterModelsByBounds = useCallback(
+    (models: any[], bounds: any) => {
+      if (!bounds) return [];
+      const sw = bounds.getSouthWest?.() ?? bounds?.sw;
+      const ne = bounds.getNorthEast?.() ?? bounds?.ne;
+      if (!sw || !ne) return [];
+
+      const south = sw.lat;
+      const west = sw.lng;
+      const north = ne.lat;
+      const east = ne.lng;
+
+      const within = (m: any) => {
+        const lat = m?.location?.lat;
+        const lng = m?.location?.lng;
+        if (lat == null || lng == null) return false;
+        return lat >= south && lat <= north && lng >= west && lng <= east;
+      };
+
+      return models.filter(within).slice(0, MAX_EXPLORER_MODELS_PER_VIEW);
+    },
+    []
+  );
 
   const getGeoJSON = useCallback((): FeatureCollection => {
     const features = Array.from(data.featureMap.values()).map((f) => f.feature);
@@ -56,12 +113,31 @@ export function CesiumMapComponent({
         const zoom = map.map.getZoom();
         const imageryId = styleIdToCesiumImagery(imageryStyleId);
 
+        // Fetch Explorer 3D models when globeMode is enabled.
+        // (Module 1 in api3dtile.md: GET /model3d/all)
+        const bounds = map.map.getBounds?.() ?? null;
+        let explorerModelsInView: any[] = [];
+        try {
+          const allModels = await fetchExplorerModels();
+          explorerModelsInView = filterModelsByBounds(allModels, bounds);
+
+          // Debug/robustness:
+          // If bounds filtering returns nothing (e.g., bounds computation differs),
+          // fall back to the first N models so there is still something visible.
+          if (!explorerModelsInView || explorerModelsInView.length === 0) {
+            explorerModelsInView = allModels.slice(0, MAX_EXPLORER_MODELS_PER_VIEW);
+          }
+        } catch (e) {
+          console.warn('Failed to load explorer 3D models:', e);
+        }
+
         const handle = await createCesiumViewer({
           containerId: CESIUM_CONTAINER_ID,
           imageryLayerId: imageryId,
           center: [center.lng, center.lat],
           zoom,
-          geojson: getGeoJSON()
+          geojson: getGeoJSON(),
+          explorerModels: explorerModelsInView
         });
 
         if (handle && !cancelled) {
